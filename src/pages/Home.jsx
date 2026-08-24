@@ -62,31 +62,80 @@ function TiltBentoCard({ svc, i, openModal }) {
       role="button" tabIndex={0}
       onKeyDown={(e) => e.key === 'Enter' && openModal(svc)}
       style={{
-        background: `linear-gradient(140deg, ${svc.color}0d 0%, var(--surface) 55%)`,
-        borderColor: svc.color + '25',
+        backgroundColor: 'var(--surface)',
+        borderRadius: '24px',
+        padding: '32px 24px',
+        display: 'flex',
+        flexDirection: 'column',
+        position: 'relative',
+        boxShadow: '0 12px 40px rgba(0,0,0,0.06)',
+        border: '1px solid var(--border)',
         willChange: 'transform',
+        overflow: 'hidden'
       }}
     >
-      <div className="bc-glow" style={{ background: `radial-gradient(circle,${svc.color}22,transparent 70%)` }} />
-      {i === 0 ? (
-        <div className="bc-header">
-          <div className="ic ic-grad" style={{ background: svc.gradient }}>
-            {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
-          </div>
-          <span className="bc-tag" style={{ color: svc.color, background: svc.color + '18', borderColor: svc.color + '30' }}>
-            {svc.tag}
-          </span>
+      {/* Top right faint number */}
+      <div style={{
+        position: 'absolute',
+        top: '24px',
+        right: '24px',
+        fontSize: '52px',
+        fontWeight: '800',
+        color: 'var(--text-soft)',
+        opacity: 0.15,
+        zIndex: 0,
+        lineHeight: 1,
+        letterSpacing: '-2px'
+      }}>
+        0{i + 1}
+      </div>
+
+      {/* Large centered 3D Icon with enhanced Moving/Shimmer Animation */}
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', marginBottom: '28px', marginTop: '12px' }}>
+        {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
+          <motion.img 
+            src={svc.icon} 
+            alt={svc.title} 
+            style={{ width: '160px', height: '160px', objectFit: 'contain', willChange: 'transform' }}
+            animate={{ 
+              y: [0, -12, 0], 
+              x: [0, 5, -5, 0], 
+              rotateZ: [0, 4, -4, 0], 
+              scale: [1, 1.05, 1], 
+              filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0))', `drop-shadow(0px 15px 30px ${svc.color}30)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0))'] 
+            }}
+            transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: i * 0.15 }}
+          />
+        ) : (
+          <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text)', marginBottom: '8px' }}>{svc.title}</h3>
+        <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', marginBottom: '24px', lineHeight: '1.4' }}>{svc.tagline}</p>
+        
+        {/* Pills / Chips */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+          {svc.deliverables?.slice(0, 3).map((item, idx) => (
+            <span key={idx} style={{ 
+              padding: '6px 14px', 
+              borderRadius: '20px', 
+              fontSize: '0.75rem', 
+              fontWeight: '600',
+              backgroundColor: svc.color + '15',
+              color: svc.color 
+            }}>
+              {item}
+            </span>
+          ))}
         </div>
-      ) : (
-        <div className="ic ic-grad" style={{ background: svc.gradient, marginBottom: 16 }}>
-          {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
-        </div>
-      )}
-      <h3>{svc.title}</h3>
-      <p className="bc-desc">{svc.items.slice(0, 3).join(' · ')}</p>
-      <span className="card-click-hint" style={{ color: svc.color }}>
-        Click to explore →
-      </span>
+        
+        <span style={{ color: svc.color, fontWeight: '700', display: 'inline-flex', alignItems: 'center', fontSize: '0.9rem', cursor: 'pointer' }}>
+          Explore <span style={{ marginLeft: '4px' }}>→</span>
+        </span>
+      </div>
     </motion.article>
   )
 }
@@ -253,26 +302,88 @@ export default function Home() {
               {SERVICES_LIST.map((svc, i) => (
                 <motion.div
                   key={svc.id}
-                  className="h-card grad-border"
-                  style={{ '--nc': svc.color }}
+                  className="h-card"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ delay: i * 0.07, duration: 0.5 }}
                   onClick={() => openModal({ ...svc, mode: 'short' })}
+                  style={{
+                    backgroundColor: 'var(--surface)',
+                    borderRadius: '24px',
+                    padding: '32px 24px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    position: 'relative',
+                    boxShadow: '0 12px 40px rgba(0,0,0,0.06)',
+                    border: '1px solid var(--border)',
+                    overflow: 'hidden',
+                    cursor: 'pointer',
+                    minWidth: '320px'
+                  }}
                 >
-                  <div className="h-card-num" style={{ color: svc.color }}>{svc.n || `0${i+1}`}</div>
-                  <div className="h-card-icon" style={{ background: svc.gradient }}>
-                    {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
+                  {/* Top right faint number */}
+                  <div style={{
+                    position: 'absolute',
+                    top: '24px',
+                    right: '24px',
+                    fontSize: '52px',
+                    fontWeight: '800',
+                    color: 'var(--text-soft)',
+                    opacity: 0.15,
+                    zIndex: 0,
+                    lineHeight: 1,
+                    letterSpacing: '-2px'
+                  }}>
+                    0{i + 1}
                   </div>
-                  <h3 className="h-card-title">{svc.title}</h3>
-                  <p className="h-card-desc">{svc.tagline || svc.items[0]}</p>
-                  <div className="h-card-chips">
-                    {svc.deliverables?.slice(0,3).map(d => (
-                      <span key={d} className="h-chip" style={{ color: svc.color, borderColor: svc.color + '30', background: svc.color + '10' }}>{d}</span>
-                    ))}
+
+                  {/* Large centered 3D Icon with enhanced Moving/Shimmer Animation */}
+                  <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', marginBottom: '28px', marginTop: '12px' }}>
+                    {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
+                      <motion.img 
+                        src={svc.icon} 
+                        alt={svc.title} 
+                        style={{ width: '160px', height: '160px', objectFit: 'contain', willChange: 'transform' }}
+                        animate={{ 
+                          y: [0, -12, 0], 
+                          x: [0, -5, 5, 0], 
+                          rotateZ: [0, -4, 4, 0], 
+                          scale: [1, 1.05, 1], 
+                          filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0))', `drop-shadow(0px 15px 30px ${svc.color}30)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0))'] 
+                        }}
+                        transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: i * 0.2 }}
+                      />
+                    ) : (
+                      <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
+                    )}
                   </div>
-                  <span className="h-card-cta" style={{ color: svc.color }}>Explore →</span>
+
+                  {/* Content */}
+                  <div style={{ position: 'relative', zIndex: 1 }}>
+                    <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text)', marginBottom: '8px' }}>{svc.title}</h3>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', marginBottom: '24px', lineHeight: '1.4' }}>{svc.tagline}</p>
+                    
+                    {/* Pills / Chips */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+                      {svc.deliverables?.slice(0, 3).map((item, idx) => (
+                        <span key={idx} style={{ 
+                          padding: '6px 14px', 
+                          borderRadius: '20px', 
+                          fontSize: '0.75rem', 
+                          fontWeight: '600',
+                          backgroundColor: svc.color + '15',
+                          color: svc.color 
+                        }}>
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    
+                    <span style={{ color: svc.color, fontWeight: '700', display: 'inline-flex', alignItems: 'center', fontSize: '0.9rem', cursor: 'pointer' }}>
+                      Explore <span style={{ marginLeft: '4px' }}>→</span>
+                    </span>
+                  </div>
                 </motion.div>
               ))}
             </motion.div>

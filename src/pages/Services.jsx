@@ -72,9 +72,11 @@ export default function Services() {
                 onKeyDown={(e) => e.key === 'Enter' && openModal(svc)}
                 style={{ cursor: 'pointer' }}
               >
-                <div className="ic" style={{ background: svc.gradient }}>
-                  {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
-                </div>
+                {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
+                  <img src={svc.icon} alt="" style={{ width: '80px', height: '80px', objectFit: 'contain', marginBottom: '16px' }} />
+                ) : (
+                  <div className="ic" style={{ background: svc.gradient }}>{svc.icon}</div>
+                )}
                 <h3>{svc.title}</h3>
                 <ul>
                   {svc.items.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
