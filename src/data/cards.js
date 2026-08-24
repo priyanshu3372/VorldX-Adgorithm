@@ -3,7 +3,7 @@
 export const SERVICES = {
   content: {
     id: 'content',
-    icon: '✦',
+    icon: '/icon-1.png',
     color: '#6366f1',
     gradient: 'linear-gradient(135deg,#6366f1 0%,#22d3ee 100%)',
     tag: 'Most Popular',
@@ -26,7 +26,7 @@ export const SERVICES = {
   },
   ai: {
     id: 'ai',
-    icon: '⚙',
+    icon: '/icon-2.png',
     color: '#a855f7',
     gradient: 'linear-gradient(135deg,#7c3aed 0%,#a855f7 100%)',
     tag: 'Cutting Edge',
@@ -49,7 +49,7 @@ export const SERVICES = {
   },
   branding: {
     id: 'branding',
-    icon: '◈',
+    icon: '/icon-3.png',
     color: '#f59e0b',
     gradient: 'linear-gradient(135deg,#f59e0b 0%,#ef4444 100%)',
     tag: 'Foundation',
@@ -72,7 +72,7 @@ export const SERVICES = {
   },
   growth: {
     id: 'growth',
-    icon: '↗',
+    icon: '/icon-4.png',
     color: '#10b981',
     gradient: 'linear-gradient(135deg,#10b981 0%,#22d3ee 100%)',
     tag: 'Results-Driven',
@@ -95,7 +95,7 @@ export const SERVICES = {
   },
   research: {
     id: 'research',
-    icon: '🔎',
+    icon: '/icon-5.png',
     color: '#06b6d4',
     gradient: 'linear-gradient(135deg,#06b6d4 0%,#6366f1 100%)',
     tag: 'Data-Backed',
@@ -118,7 +118,7 @@ export const SERVICES = {
   },
   webdesign: {
     id: 'webdesign',
-    icon: '🖥',
+    icon: '/icon-6.png',
     color: '#ec4899',
     gradient: 'linear-gradient(135deg,#ec4899 0%,#6366f1 100%)',
     tag: 'High-Impact',

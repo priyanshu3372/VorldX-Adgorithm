@@ -70,7 +70,7 @@ export default function Navbar() {
           <img
             className="logo"
             src={dark ? '/logo-white.png' : '/logo.png'}
-            alt="Vorldx Adgorithm Lab"
+            alt="VorldX Adgorithm Lab"
           />
           <div className="nav-mascot-scale" aria-hidden="true">
             <div className="nav-mascot-float">

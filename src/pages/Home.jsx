@@ -70,13 +70,17 @@ function TiltBentoCard({ svc, i, openModal }) {
       <div className="bc-glow" style={{ background: `radial-gradient(circle,${svc.color}22,transparent 70%)` }} />
       {i === 0 ? (
         <div className="bc-header">
-          <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
+          <div className="ic ic-grad" style={{ background: svc.gradient }}>
+            {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
+          </div>
           <span className="bc-tag" style={{ color: svc.color, background: svc.color + '18', borderColor: svc.color + '30' }}>
             {svc.tag}
           </span>
         </div>
       ) : (
-        <div className="ic ic-grad" style={{ background: svc.gradient, marginBottom: 16 }}>{svc.icon}</div>
+        <div className="ic ic-grad" style={{ background: svc.gradient, marginBottom: 16 }}>
+          {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
+        </div>
       )}
       <h3>{svc.title}</h3>
       <p className="bc-desc">{svc.items.slice(0, 3).join(' · ')}</p>
@@ -258,7 +262,9 @@ export default function Home() {
                   onClick={() => openModal({ ...svc, mode: 'short' })}
                 >
                   <div className="h-card-num" style={{ color: svc.color }}>{svc.n || `0${i+1}`}</div>
-                  <div className="h-card-icon" style={{ background: svc.gradient }}>{svc.icon}</div>
+                  <div className="h-card-icon" style={{ background: svc.gradient }}>
+                    {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? <img src={svc.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : svc.icon}
+                  </div>
                   <h3 className="h-card-title">{svc.title}</h3>
                   <p className="h-card-desc">{svc.tagline || svc.items[0]}</p>
                   <div className="h-card-chips">

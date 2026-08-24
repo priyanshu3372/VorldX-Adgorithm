@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link to="/" className="brand footer-brand">
-              <img className="logo" src="/logo-white.png" alt="Vorldx Adgorithm Lab" />
+              <img className="logo" src="/logo-white.png" alt="VorldX Adgorithm Lab" />
             </Link>
             <p className="about">We combine creativity and AI to help brands grow faster and smarter in the digital world.</p>
             <div className="socials">
@@ -55,7 +55,15 @@ export default function Footer() {
             </form>
           </div>
         </div>
-        <div className="footer-bottom">© {year} Vorldx Adgorithm Lab. All rights reserved.</div>
+        <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flexWrap: 'wrap', gap: '16px' }}>
+          <div> VorldX Adgorithm Lab is a Division of VorldX Industries Pvt.Ltd</div>
+          <a href="https://vorldx.com" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ padding: '8px 20px', borderRadius: '9999px', fontSize: '0.9rem', color: '#a0aec0', borderColor: '#4a5568' }}>
+            Visit Our Ecosystem
+          </a>
+        </div>
+        <div style={{ textAlign: 'center', marginTop: '16px', fontSize: '0.75rem', color: '#7e89a3' }}>
+          © 2026 by VorldX Industries Pvt. Ltd
+        </div>
       </div>
     </footer>
   )

@@ -67,7 +67,9 @@ function ShortModal({ data, onClose }) {
 
         {/* Header */}
         <div className="short-head">
-          <div className="short-icon" style={{ background: data.gradient }}>{data.icon}</div>
+          <div className="short-icon" style={{ background: data.gradient }}>
+            {typeof data.icon === 'string' && data.icon.endsWith('.png') ? <img src={data.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : data.icon}
+          </div>
           <div>
             {data.tag && <span className="short-tag" style={{ color: data.color, background: data.color + '14', borderColor: data.color + '28' }}>{data.tag}</span>}
             <h3 className="short-title">{data.title}</h3>
@@ -134,7 +136,9 @@ function FullModal({ data, onClose }) {
         {/* ── LEFT: gradient hero ── */}
         <div className="svc-left" style={{ background: data.gradient }}>
           {data.tag && <span className="svc-tag">{data.tag}</span>}
-          <div className="svc-big-icon">{data.icon}</div>
+          <div className="svc-big-icon">
+            {typeof data.icon === 'string' && data.icon.endsWith('.png') ? <img src={data.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : data.icon}
+          </div>
           <h2>{data.title}</h2>
           <p className="svc-tagline">{data.tagline}</p>
           {data.result && (
@@ -242,7 +246,9 @@ function SmallModal({ data, onClose }) {
         <div className="modal-hero" style={{ background: data.gradient || data.color || 'var(--grad)' }}>
           <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
           {data.tag && <span className="modal-tag">{data.tag}</span>}
-          <div className="modal-hero-icon">{data.icon}</div>
+          <div className="modal-hero-icon">
+            {typeof data.icon === 'string' && data.icon.endsWith('.png') ? <img src={data.icon} alt="" style={{ width: '60%', height: '60%', filter: 'brightness(0) invert(1)', objectFit: 'contain' }} /> : data.icon}
+          </div>
           <div className="modal-hero-text">
             <h2>{data.title}</h2>
             {isBlog && <p className="modal-meta">{data.date} · {data.readTime}</p>}
