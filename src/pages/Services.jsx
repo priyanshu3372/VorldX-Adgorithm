@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 import { useModal } from '../context/ModalContext'
 import { SERVICES_LIST } from '../data/cards'
 import SEO from '../components/SEO'
+import why1Img from '../assets/why1.png'
+import why2Img from '../assets/why2.png'
+import why3Img from '../assets/why3.png'
+import why4Img from '../assets/why4.png'
 
 const page = {
   initial: { opacity: 0, y: 16 },
@@ -11,10 +15,10 @@ const page = {
 }
 
 const WHY = [
-  { icon: '⚡', title: 'Fast Delivery',    desc: 'We move quickly without cutting corners — you see results sooner.' },
-  { icon: '🤖', title: 'AI-Powered',       desc: 'Human creativity amplified by AI to work smarter and faster.' },
-  { icon: '📊', title: 'Data-Driven',      desc: 'Every decision is backed by real numbers and measurable goals.' },
-  { icon: '🤝', title: 'True Partnership', desc: 'We work as an extension of your team, fully invested in growth.' },
+  { icon: why1Img, title: 'Fast Delivery',    desc: 'We move quickly without cutting corners — you see results sooner.', color: '#38bdf8' },
+  { icon: why2Img, title: 'AI-Powered',       desc: 'Human creativity amplified by AI to work smarter and faster.', color: '#8b5cf6' },
+  { icon: why3Img, title: 'Data-Driven',      desc: 'Every decision is backed by real numbers and measurable goals.', color: '#06b6d4' },
+  { icon: why4Img, title: 'True Partnership', desc: 'We work as an extension of your team, fully invested in growth.', color: '#f59e0b' },
 ]
 
 export default function Services() {
@@ -98,7 +102,7 @@ export default function Services() {
             <h2>Why Brands Choose Us</h2>
           </div>
           <div className="cards">
-            {WHY.map(({ icon, title, desc }, i) => (
+            {WHY.map(({ icon, title, desc, color }, i) => (
               <motion.article
                 key={title}
                 className="card"
@@ -108,7 +112,9 @@ export default function Services() {
                 transition={{ delay: i * 0.08, duration: 0.5 }}
                 whileHover={{ y: -8 }}
               >
-                <div className="ic" style={{ fontSize: '1.4rem', background: 'var(--chip-bg)', color: 'var(--blue)' }}>{icon}</div>
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0 8px 16px ${color}35)`, marginBottom: '20px' }}>
+                  <img src={icon} alt={title} style={{ width: '135%', height: '135%', objectFit: 'cover' }} />
+                </div>
                 <h3>{title}</h3>
                 <p style={{ color: 'var(--text-soft)', fontSize: '.9rem' }}>{desc}</p>
               </motion.article>
