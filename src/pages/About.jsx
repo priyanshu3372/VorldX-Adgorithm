@@ -2,6 +2,9 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useModal } from '../context/ModalContext'
 import SEO, { ORG_SCHEMA } from '../components/SEO'
+import missionImg from '../assets/mission.png'
+import visionImg from '../assets/vision.png'
+import valuesImg from '../assets/values.png'
 
 const page = {
   initial: { opacity: 0, y: 16 },
@@ -64,21 +67,21 @@ function HookIcon({ type }) {
 
 const MVV = [
   {
-    icon: '◎', title: 'Our Mission', color: '#6366f1',
+    icon: missionImg, title: 'Our Mission', color: '#6366f1',
     gradient: 'linear-gradient(135deg,#6366f1,#22d3ee)',
     desc: 'Empower brands with creativity and AI to grow faster in the digital world.',
     description: 'We believe every brand — regardless of size or budget — deserves world-class creative and AI capabilities. Our mission is to democratize access to the tools and strategies that make brands truly unforgettable and unstoppable in the digital age.',
     result: 'Powering 50+ brands',
   },
   {
-    icon: '👁', title: 'Our Vision', color: '#a855f7',
+    icon: visionImg, title: 'Our Vision', color: '#a855f7',
     gradient: 'linear-gradient(135deg,#7c3aed,#a855f7)',
     desc: 'Be the global leader in AI-powered creative growth solutions.',
     description: "We're building toward a future where the line between human creativity and AI intelligence blurs completely — where brands can create, automate, and grow at a pace that was previously unimaginable. That future is already here, and we're leading it.",
     result: 'Global reach, local heart',
   },
   {
-    icon: '♥', title: 'Our Values', color: '#f59e0b',
+    icon: valuesImg, title: 'Our Values', color: '#f59e0b',
     gradient: 'linear-gradient(135deg,#f59e0b,#ef4444)',
     desc: 'Innovation, transparency and real impact for every client.',
     description: "We don't sell promises — we deliver proof. Transparency in process, honesty in results, and relentless innovation in every project we take on. Your success is the only metric that matters to us, and we'll never stop pushing until we hit it.",
@@ -364,7 +367,15 @@ export default function About() {
                 onKeyDown={(e) => e.key === 'Enter' && openModal(item)}
                 style={{ cursor: 'pointer' }}
               >
-                <div className="ic" style={{ background: item.gradient, color: '#fff' }}>{item.icon}</div>
+                <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '24px' }}>
+                  <motion.div 
+                    style={{ width: '80px', height: '80px', borderRadius: '22px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0px 8px 16px ${item.color}40)` }}
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: i * 0.15 }}
+                  >
+                    <img src={item.icon} alt={item.title} style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+                  </motion.div>
+                </div>
                 <h3>{item.title}</h3>
                 <p style={{ color: 'var(--text-soft)' }}>{item.desc}</p>
                 <span className="card-click-hint" style={{ color: item.color, marginTop: 12 }}>Learn more →</span>

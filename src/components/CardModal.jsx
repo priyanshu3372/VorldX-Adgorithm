@@ -67,8 +67,10 @@ function ShortModal({ data, onClose }) {
 
         {/* Header */}
         <div className="short-head">
-          {typeof data.icon === 'string' && data.icon.endsWith('.png') ? (
-            <img src={data.icon} alt="" style={{ width: '60px', height: '60px', objectFit: 'contain' }} />
+          {typeof data.icon === 'string' && data.icon.includes('.png') ? (
+            <div style={{ width: '60px', height: '60px', borderRadius: '16px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <img src={data.icon} alt="" style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+            </div>
           ) : (
             <div className="short-icon" style={{ background: data.gradient }}>{data.icon}</div>
           )}
@@ -138,8 +140,10 @@ function FullModal({ data, onClose }) {
         {/* ── LEFT: gradient hero ── */}
         <div className="svc-left" style={{ background: data.gradient }}>
           {data.tag && <span className="svc-tag">{data.tag}</span>}
-          {typeof data.icon === 'string' && data.icon.endsWith('.png') ? (
-            <img src={data.icon} alt="" style={{ width: '120px', height: '120px', objectFit: 'contain', marginBottom: '16px' }} />
+          {typeof data.icon === 'string' && data.icon.includes('.png') ? (
+            <div style={{ width: '120px', height: '120px', borderRadius: '32px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+              <img src={data.icon} alt="" style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+            </div>
           ) : (
             <div className="svc-big-icon">{data.icon}</div>
           )}
@@ -250,8 +254,10 @@ function SmallModal({ data, onClose }) {
         <div className="modal-hero" style={{ background: data.gradient || data.color || 'var(--grad)' }}>
           <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
           {data.tag && <span className="modal-tag">{data.tag}</span>}
-          {typeof data.icon === 'string' && data.icon.endsWith('.png') ? (
-            <img src={data.icon} alt="" style={{ width: '80px', height: '80px', objectFit: 'contain' }} />
+          {typeof data.icon === 'string' && data.icon.includes('.png') ? (
+            <div style={{ width: '80px', height: '80px', borderRadius: '22px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <img src={data.icon} alt="" style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+            </div>
           ) : (
             <div className="modal-hero-icon">{data.icon}</div>
           )}
