@@ -69,7 +69,7 @@ function ShortModal({ data, onClose }) {
         <div className="short-head">
           {typeof data.icon === 'string' && data.icon.includes('.png') ? (
             <div style={{ width: '60px', height: '60px', borderRadius: '16px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <img src={data.icon} alt="" style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+              <img src={data.icon} alt="" style={{ width: '132%', height: '132%', objectFit: 'cover' }} />
             </div>
           ) : (
             <div className="short-icon" style={{ background: data.gradient }}>{data.icon}</div>
@@ -142,7 +142,7 @@ function FullModal({ data, onClose }) {
           {data.tag && <span className="svc-tag">{data.tag}</span>}
           {typeof data.icon === 'string' && data.icon.includes('.png') ? (
             <div style={{ width: '120px', height: '120px', borderRadius: '32px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-              <img src={data.icon} alt="" style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+              <img src={data.icon} alt="" style={{ width: '132%', height: '132%', objectFit: 'cover' }} />
             </div>
           ) : (
             <div className="svc-big-icon">{data.icon}</div>
@@ -256,7 +256,7 @@ function SmallModal({ data, onClose }) {
           {data.tag && <span className="modal-tag">{data.tag}</span>}
           {typeof data.icon === 'string' && data.icon.includes('.png') ? (
             <div style={{ width: '80px', height: '80px', borderRadius: '22px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <img src={data.icon} alt="" style={{ width: '115%', height: '115%', objectFit: 'cover' }} />
+              <img src={data.icon} alt="" style={{ width: '132%', height: '132%', objectFit: 'cover' }} />
             </div>
           ) : (
             <div className="modal-hero-icon">{data.icon}</div>

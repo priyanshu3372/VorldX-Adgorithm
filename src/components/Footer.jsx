@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link to="/" className="brand footer-brand">
-              <img className="logo" src="/logo-white.png" alt="VorldX Adgorithm Lab" />
+              <img className="logo" src="/logo-white.png" alt="VorldX Adgorithm Lab" style={{ height: '90px', width: 'auto', maxWidth: 'none' }} />
             </Link>
             <p className="about">We combine creativity and AI to help brands grow faster and smarter in the digital world.</p>
             <div className="socials">
