@@ -373,7 +373,7 @@ export default function About() {
                     animate={{ y: [0, -6, 0] }}
                     transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: i * 0.15 }}
                   >
-                    <img src={item.icon} alt={item.title} style={{ width: '132%', height: '132%', objectFit: 'cover' }} />
+                    <img src={item.icon} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.4)' }} />
                   </motion.div>
                 </div>
                 <h3>{item.title}</h3>

@@ -113,7 +113,7 @@ export default function Services() {
                 whileHover={{ y: -8 }}
               >
                 <div style={{ width: '48px', height: '48px', borderRadius: '12px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0 8px 16px ${color}35)`, marginBottom: '20px' }}>
-                  <img src={icon} alt={title} style={{ width: '135%', height: '135%', objectFit: 'cover' }} />
+                  <img src={icon} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.4)' }} />
                 </div>
                 <h3>{title}</h3>
                 <p style={{ color: 'var(--text-soft)', fontSize: '.9rem' }}>{desc}</p>
