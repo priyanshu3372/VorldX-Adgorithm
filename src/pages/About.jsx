@@ -6,7 +6,7 @@ import SEO, { ORG_SCHEMA } from '../components/SEO'
 const page = {
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-  exit:    { opacity: 0, y: -10, transition: { duration: 0.2 } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
 }
 
 function HookIcon({ type }) {
@@ -14,8 +14,8 @@ function HookIcon({ type }) {
   const gradients = {
     rocket: ['#22d3ee', '#6366f1'],
     target: ['#38bdf8', '#a855f7'],
-    bolt:   ['#facc15', '#f97316'],
-    heart:  ['#f97316', '#a855f7'],
+    bolt: ['#facc15', '#f97316'],
+    heart: ['#f97316', '#a855f7'],
   }
   const [c1, c2] = gradients[type]
 
@@ -88,9 +88,9 @@ const MVV = [
 
 const STATS = [
   { count: '100+', label: 'Projects Delivered' },
-  { count: '50+',  label: 'Brands Served' },
+  { count: '50+', label: 'Brands Served' },
   { count: '10M+', label: 'Audience Reached' },
-  { count: '95%',  label: 'Client Retention' },
+  { count: '95%', label: 'Client Retention' },
 ]
 
 const FOUNDER_PILLARS = [
@@ -280,7 +280,7 @@ export default function About() {
               </motion.div>
             ))}
           </div>
-          <div className="about-detail-cta">
+          <div className="about-detail-cta" style={{ paddingBottom: '1rem' }}>
             <Link to="/contact" className="btn btn-primary">
               Start Your Project →
             </Link>
@@ -292,11 +292,8 @@ export default function About() {
       </section>
 
       {/* Founder's Message */}
-      <section className="section">
+      <section className="section" style={{ paddingTop: '1rem' }}>
         <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Founder's Message</span>
-          </div>
           <div className="founder-grid">
             <motion.div
               className="founder-photo-wrap"
@@ -321,7 +318,6 @@ export default function About() {
               <p className="founder-cta-line">Let's build the future together.</p>
               <img src="/sign.png" alt="Prakash Chandra signature" className="founder-signature" />
               <div className="founder-name">Prakash Chandra</div>
-              <div className="founder-title">Founder &amp; CEO, Adgorithm</div>
             </motion.div>
           </div>
           <div className="founder-pillars">

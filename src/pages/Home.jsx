@@ -98,13 +98,13 @@ function TiltBentoCard({ svc, i, openModal }) {
             alt={svc.title} 
             style={{ width: '160px', height: '160px', objectFit: 'contain', willChange: 'transform' }}
             animate={{ 
-              y: [0, -12, 0], 
-              x: [0, 5, -5, 0], 
-              rotateZ: [0, 4, -4, 0], 
-              scale: [1, 1.05, 1], 
-              filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0))', `drop-shadow(0px 15px 30px ${svc.color}30)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0))'] 
+              y: [0, -20, 0], 
+              x: [0, 8, -8, 0], 
+              rotateZ: [0, 8, -8, 0], 
+              scale: [1, 1.12, 1], 
+              filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)', `drop-shadow(0px 20px 40px ${svc.color}70) brightness(1.25)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)'] 
             }}
-            transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: i * 0.15 }}
+            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut', delay: i * 0.2 }}
           />
         ) : (
           <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
@@ -346,13 +346,13 @@ export default function Home() {
                         alt={svc.title} 
                         style={{ width: '160px', height: '160px', objectFit: 'contain', willChange: 'transform' }}
                         animate={{ 
-                          y: [0, -12, 0], 
-                          x: [0, -5, 5, 0], 
-                          rotateZ: [0, -4, 4, 0], 
-                          scale: [1, 1.05, 1], 
-                          filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0))', `drop-shadow(0px 15px 30px ${svc.color}30)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0))'] 
+                          y: [0, -20, 0], 
+                          x: [0, -8, 8, 0], 
+                          rotateZ: [0, -8, 8, 0], 
+                          scale: [1, 1.12, 1], 
+                          filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)', `drop-shadow(0px 20px 40px ${svc.color}70) brightness(1.25)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)'] 
                         }}
-                        transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: i * 0.2 }}
+                        transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut', delay: i * 0.2 }}
                       />
                     ) : (
                       <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
