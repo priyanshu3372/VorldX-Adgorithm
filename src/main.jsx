@@ -4,9 +4,9 @@ import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { ModalProvider } from './context/ModalContext'
 import App from './App'
-import '../css/style.css'
-import './app.css'
-import './tailwind.css'
+import './styles/style.css'
+import './styles/app.css'
+import './styles/tailwind.css'
 import 'lenis/dist/lenis.css'
 
 const rootEl = document.getElementById('root')

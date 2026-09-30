@@ -1,70 +1,65 @@
 # Vorldx Adgorithm Lab — Website
 
-A simple, multi-page website built with plain **HTML, CSS, and JavaScript**.
-No build tools, no frameworks — just open the files in a browser.
+Marketing site for Vorldx Adgorithm Lab, built with **React 18 + Vite**, React Router,
+Framer Motion, Tailwind CSS (utilities only) and Spline / Vanta for 3D backgrounds.
 
-## How to run
+## Getting started
 
-Just double-click **`index.html`** to open it in your browser.
+Requires Node.js 18+.
 
-> Tip: For the cleanest experience (so all links and scripts behave like a real
-> site), run a tiny local server instead:
-> ```
-> python -m http.server 8000
-> ```
-> Then open http://localhost:8000
+```bash
+npm install
+npm run dev              # start the dev server
+npm run build            # production build into dist/
+npm run build:prerender  # build + prerender every route with react-snap (for SEO)
+npm run preview          # serve the production build locally
+```
 
 ## Pages
 
-| Page      | File            | What it shows                                  |
-|-----------|-----------------|------------------------------------------------|
-| Home      | `index.html`    | Hero, what we do, stats, process, CTA          |
-| About     | `about.html`    | Story, mission/vision/values, journey stats    |
-| Services  | `services.html` | 4 service cards + process timeline             |
-| Blog      | `blog.html`     | 6 article cards                                |
-| Careers   | `careers.html`  | Perks + open positions                         |
-| Contact   | `contact.html`  | **Working form** that captures info            |
+| Route       | File                     |
+|-------------|--------------------------|
+| `/`         | `src/pages/Home.jsx`     |
+| `/about`    | `src/pages/About.jsx`    |
+| `/services` | `src/pages/Services.jsx` |
+| `/pricing`  | `src/pages/Pricing.jsx`  |
+| `/blog`     | `src/pages/Blog.jsx`     |
+| `/careers`  | `src/pages/Careers.jsx`  |
+| `/contact`  | `src/pages/Contact.jsx`  |
+| `*`         | `src/pages/NotFound.jsx` |
 
-> The **Portfolio** page from the original design was removed on purpose.
-
-## File structure
+## Project structure
 
 ```
-adgorithm_lab/
-├── index.html, about.html, services.html, blog.html, careers.html, contact.html
-├── css/
-│   └── style.css        ← all styling (colors are at the top in :root)
-└── js/
-    ├── components.js     ← builds the navbar + footer on every page
-    ├── main.js           ← scroll animations + number counters
-    └── contact.js        ← contact form: validate, save, show messages
+├── index.html              ← HTML shell + default meta tags
+├── assets/                 ← static files served from "/" (Vite publicDir):
+│                              logos, icons, photos, robots.txt, sitemap.xml, .htaccess
+├── src/
+│   ├── main.jsx            ← app entry: providers + global styles
+│   ├── App.jsx             ← routes and page transitions
+│   ├── pages/              ← one component per route
+│   ├── components/         ← shared layout & effects (Navbar, Footer, SEO, backgrounds…)
+│   │   └── ui/             ← small reusable UI primitives (shadcn-style)
+│   ├── context/            ← React context (ModalContext)
+│   ├── hooks/              ← custom hooks
+│   ├── lib/                ← helpers (cn())
+│   ├── data/               ← page content (service cards, plans, jobs…)
+│   ├── assets/             ← images imported directly by components (bundled by Vite)
+│   └── styles/
+│       ├── style.css       ← base theme; colour variables live in :root
+│       ├── app.css         ← component / page styles
+│       └── tailwind.css    ← Tailwind directives (preflight disabled)
+└── scripts/
+    └── image-tools/        ← one-off Python (Pillow / rembg) scripts used to prepare icons
 ```
-
-## The contact form
-
-When someone submits the form:
-1. It checks that Name, Email and Message are filled in correctly.
-2. It saves the submission in the browser (`localStorage`).
-3. It shows a success message and lists the captured info in a table below.
-
-This is **front-end only** — the data stays in the visitor's browser. To actually
-receive submissions in your inbox, connect a free form service:
-
-### Option A — Formspree (easiest)
-1. Sign up at https://formspree.io and create a form (you get a URL).
-2. In `contact.html`, change the `<form>` tag to:
-   ```html
-   <form id="contactForm" action="https://formspree.io/f/YOUR_ID" method="POST">
-   ```
-3. In `js/contact.js`, let the form submit normally (remove `e.preventDefault()`),
-   or use `fetch()` to POST the data to that URL.
-
-### Option B — Your own backend
-Send the `data` object in `contact.js` to your API with `fetch('/api/contact', {...})`.
 
 ## Customizing
 
-- **Colors / fonts:** edit the variables at the top of `css/style.css` (`:root`).
-- **Menu links:** edit `NAV_ITEMS` in `js/components.js`.
-- **Footer:** edit `buildFooter()` in `js/components.js`.
-# adgorithm_lab_project
+- **Colours / fonts:** CSS variables at the top of `src/styles/style.css`.
+- **Page content:** `src/data/cards.js` and the individual files in `src/pages/`.
+- **SEO tags per page:** the `<SEO>` component at the top of each page.
+
+## Deployment
+
+Upload the contents of `dist/`. The bundled `.htaccess` rewrites every route to
+`index.html` so client-side routing works on Apache hosts.
