@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' width='800' height='500'>
+  <rect width='800' height='500' fill='#f1f5f9'/>
+  <g transform='translate(150, 60)'>
+    <rect x='50' y='40' width='400' height='250' rx='12' fill='#0f172a' stroke='#94a3b8' stroke-width='2'/>
+    <rect x='64' y='54' width='372' height='222' rx='6' fill='#ffffff'/>
+    <text x='250' y='150' fill='#0284c7' font-family='sans-serif' font-size='32' font-weight='800' text-anchor='middle'>Dr's Doc</text>
+    <text x='250' y='175' fill='#64748b' font-family='sans-serif' font-size='12' text-anchor='middle' letter-spacing='2'>CLINICAL CONSULTING PLATFORM</text>
+    <path d='M20 290 L480 290 L460 304 L40 304 Z' fill='#334155'/>
+  </g>
+</svg>

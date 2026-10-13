@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' width='800' height='500'>
+  <rect width='800' height='500' fill='#081426'/>
+  <g transform='translate(150, 70)'>
+    <rect x='0' y='0' width='500' height='290' rx='12' fill='#0f172a' stroke='#38bdf8' stroke-width='2'/>
+    <rect x='12' y='12' width='476' height='266' rx='6' fill='#0284c7' opacity='0.2'/>
+    <circle cx='150' cy='120' r='40' fill='#38bdf8' opacity='0.8'/>
+    <circle cx='350' cy='120' r='40' fill='#06b6d4' opacity='0.8'/>
+    <path d='M100 230 C100 170 200 170 200 230 Z' fill='#38bdf8' opacity='0.8'/>
+    <path d='M300 230 C300 170 400 170 400 230 Z' fill='#06b6d4' opacity='0.8'/>
+    <rect x='170' y='80' width='160' height='90' rx='8' fill='#ffffff' opacity='0.95'/>
+    <rect x='185' y='98' width='130' height='8' rx='4' fill='#0284c7'/>
+    <rect x='185' y='114' width='110' height='6' rx='3' fill='#94a3b8'/>
+    <rect x='185' y='126' width='90' height='6' rx='3' fill='#94a3b8'/>
+    <rect x='185' y='142' width='60' height='14' rx='4' fill='#0284c7'/>
+    <rect x='230' y='290' width='40' height='50' fill='#334155'/>
+    <rect x='190' y='336' width='120' height='10' rx='5' fill='#475569'/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>
+  <rect width='400' height='400' fill='#e2d9cc'/>
+  <rect x='60' y='80' width='260' height='160' rx='8' fill='#543825' transform='rotate(-8 190 160)'/>
+  <text x='170' y='160' fill='#dfaf7a' font-family='serif' font-size='14' font-weight='bold' letter-spacing='3' transform='rotate(-8 170 160)'>WOVENWARP</text>
+  <rect x='80' y='140' width='260' height='160' rx='8' fill='#ffffff' transform='rotate(6 210 220)'/>
+  <text x='200' y='210' fill='#543825' font-family='serif' font-size='14' font-weight='bold' letter-spacing='3' transform='rotate(6 200 210)'>WOVENWARP</text>
+</svg>

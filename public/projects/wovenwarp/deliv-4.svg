@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>
+  <rect width='400' height='400' fill='#1e130c'/>
+  <text x='200' y='130' fill='#ffffff' font-family='serif' font-size='26' font-weight='bold' text-anchor='middle'>Crafted</text>
+  <text x='200' y='165' fill='#ffffff' font-family='serif' font-size='22' font-weight='bold' text-anchor='middle'>for Beautiful</text>
+  <text x='200' y='198' fill='#dfaf7a' font-family='serif' font-size='22' font-weight='bold' text-anchor='middle'>Homes.</text>
+  <circle cx='340' cy='340' r='24' fill='#ffffff' opacity='0.9'/>
+  <polygon points='334,330 352,340 334,350' fill='#1e130c'/>
+</svg>

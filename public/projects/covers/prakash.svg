@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' width='800' height='500'>
+  <rect width='800' height='500' fill='#241206'/>
+  <g transform='translate(130, 60)'>
+    <circle cx='130' cy='220' r='110' fill='#ea580c' opacity='0.15'/>
+    <circle cx='130' cy='220' r='85' fill='#78350f' stroke='#d97706' stroke-width='4'/>
+    <circle cx='130' cy='220' r='75' fill='#451a03'/>
+    <rect x='250' y='40' width='350' height='220' rx='10' fill='#1c1917' stroke='#b45309' stroke-width='2'/>
+    <rect x='262' y='52' width='326' height='196' rx='6' fill='#fffbeb'/>
+    <text x='425' y='105' fill='#9a3412' font-family='serif' font-size='20' font-weight='bold' text-anchor='middle'>Prakash Bhojnalay</text>
+    <text x='425' y='125' fill='#78350f' font-family='sans-serif' font-size='10' text-anchor='middle' letter-spacing='2'>HERITAGE DINING SINCE 1984</text>
+    <rect x='290' y='150' width='120' height='70' rx='6' fill='#fed7aa'/>
+    <rect x='440' y='150' width='120' height='70' rx='6' fill='#fed7aa'/>
+    <path d='M230 260 L620 260 L600 274 L250 274 Z' fill='#292524'/>
+  </g>
+</svg>

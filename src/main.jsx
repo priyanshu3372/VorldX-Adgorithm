@@ -6,6 +6,7 @@ import { ModalProvider } from './context/ModalContext'
 import App from './App'
 import './styles/style.css'
 import './styles/app.css'
+import './styles/work.css'
 import './styles/tailwind.css'
 import 'lenis/dist/lenis.css'
 

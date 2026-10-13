@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' width='1200' height='600'>
+  <defs>
+    <radialGradient id='wHeroGrad' cx='50%' cy='50%' r='70%'>
+      <stop offset='0%' stop-color='#3b2212'/>
+      <stop offset='45%' stop-color='#26150b'/>
+      <stop offset='100%' stop-color='#0f0704'/>
+    </radialGradient>
+    <pattern id='wCarpetHero' width='60' height='60' patternUnits='userSpaceOnUse'>
+      <path d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='#c88a4c' stroke-width='1.5' opacity='0.35'/>
+      <circle cx='30' cy='30' r='6' fill='#c88a4c' opacity='0.45'/>
+      <path d='M0 0 L60 60 M60 0 L0 60' stroke='#a0522d' stroke-width='1' opacity='0.25'/>
+    </pattern>
+  </defs>
+  <rect width='1200' height='600' fill='url(#wHeroGrad)'/>
+  <rect width='1200' height='600' fill='url(#wCarpetHero)'/>
+  <g transform='translate(600, 260)'>
+    <g transform='scale(1.5) translate(-30, -50)'>
+      <path d='M30 10 L45 25 L30 40 L15 25 Z' fill='none' stroke='#dfaf7a' stroke-width='3'/>
+      <circle cx='30' cy='25' r='5' fill='#dfaf7a'/>
+      <path d='M10 30 L25 45 L10 60 L-5 45 Z' fill='none' stroke='#dfaf7a' stroke-width='3'/>
+      <path d='M50 30 L65 45 L50 60 L35 45 Z' fill='none' stroke='#dfaf7a' stroke-width='3'/>
+      <path d='M30 50 L45 65 L30 80 L15 65 Z' fill='none' stroke='#dfaf7a' stroke-width='3'/>
+    </g>
+    <text x='0' y='90' fill='#ffffff' font-family='serif' font-size='44' font-weight='bold' text-anchor='middle' letter-spacing='10'>WOVENWARP</text>
+    <text x='0' y='130' fill='#d8b088' font-family='sans-serif' font-size='16' text-anchor='middle' letter-spacing='4'>Tradition Woven for Modern Spaces</text>
+  </g>
+</svg>

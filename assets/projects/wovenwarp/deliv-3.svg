@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>
+  <rect width='400' height='400' fill='#f5f0eb'/>
+  <path d='M110 110 L290 110 L310 340 L90 340 Z' fill='#ebdcd0' stroke='#d5c4b5' stroke-width='2'/>
+  <path d='M160 110 C160 60 240 60 240 110' fill='none' stroke='#a0522d' stroke-width='4'/>
+  <circle cx='200' cy='210' r='18' fill='#8b4513'/>
+  <text x='200' y='250' fill='#543825' font-family='serif' font-size='15' font-weight='bold' letter-spacing='3' text-anchor='middle'>WOVENWARP</text>
+</svg>

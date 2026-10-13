@@ -10,6 +10,8 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
 import Pricing from './pages/Pricing'
+import Work from './pages/Work'
+import CaseStudy from './pages/CaseStudy'
 import Blog from './pages/Blog'
 import Careers from './pages/Careers'
 import Contact from './pages/Contact'
@@ -36,14 +38,16 @@ export default function App() {
       <Navbar />
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
-          <Route path="/"         element={<Home />} />
-          <Route path="/about"    element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/pricing"   element={<Pricing />} />
-          <Route path="/blog"     element={<Blog />} />
-          <Route path="/careers"  element={<Careers />} />
-          <Route path="/contact"  element={<Contact />} />
-          <Route path="*"         element={<NotFound />} />
+          <Route path="/"           element={<Home />} />
+          <Route path="/about"      element={<About />} />
+          <Route path="/services"   element={<Services />} />
+          <Route path="/pricing"     element={<Pricing />} />
+          <Route path="/work"       element={<Work />} />
+          <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="/blog"       element={<Blog />} />
+          <Route path="/careers"    element={<Careers />} />
+          <Route path="/contact"    element={<Contact />} />
+          <Route path="*"           element={<NotFound />} />
         </Routes>
       </AnimatePresence>
       <Footer />

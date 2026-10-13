@@ -30,6 +30,7 @@ export default function Footer() {
           <div>
             <h5>Company</h5>
             <Link to="/about">About Us</Link>
+            <Link to="/work">Work</Link>
             <Link to="/careers">Careers</Link>
             <Link to="/blog">Blog</Link>
             <Link to="/contact">Contact</Link>

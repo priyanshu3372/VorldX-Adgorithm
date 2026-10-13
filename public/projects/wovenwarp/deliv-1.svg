@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>
+  <rect width='400' height='400' fill='#2b180d'/>
+  <circle cx='200' cy='200' r='140' fill='#170b04' stroke='#c88a4c' stroke-width='6'/>
+  <circle cx='200' cy='200' r='110' fill='#2b180d' stroke='#a0522d' stroke-width='8'/>
+  <circle cx='200' cy='200' r='80' fill='#170b04' stroke='#c88a4c' stroke-width='6'/>
+  <circle cx='200' cy='200' r='50' fill='#2b180d' stroke='#a0522d' stroke-width='6'/>
+  <circle cx='200' cy='200' r='20' fill='#dfaf7a'/>
+</svg>

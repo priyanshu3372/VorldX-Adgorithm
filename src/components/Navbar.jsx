@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { name: 'Home',      path: '/',         accent: '#6366f1' },
   { name: 'About',     path: '/about',    accent: '#10b981' },
   { name: 'Services',  path: '/services', accent: '#a855f7' },
+  { name: 'Work',      path: '/work',     accent: '#3b82f6' },
   { name: 'Pricing',   path: '/pricing',  accent: '#f59e0b' },
   { name: 'Blog',      path: '/blog',     accent: '#ec4899' },
   { name: 'Careers',   path: '/careers',  accent: '#06b6d4' },
