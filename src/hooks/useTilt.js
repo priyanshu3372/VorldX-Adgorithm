@@ -4,6 +4,7 @@ export function useTilt(intensity = 14) {
   const ref = useRef(null)
 
   const onMouseMove = useCallback((e) => {
+    if (typeof window !== 'undefined' && window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const el = ref.current
     if (!el) return
     const { left, top, width, height } = el.getBoundingClientRect()

@@ -49,6 +49,17 @@ export default function Navbar() {
 
   useEffect(() => setMenuOpen(false), [pathname])
 
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   /* Robot mascot: slides behind the navbar's right edge on route change,
      then peeks back out — also fires once on first mount for the intro reveal. */
   useEffect(() => {
@@ -68,8 +79,13 @@ export default function Navbar() {
 
         <Link to="/" className="brand">
           <img
-            className="logo"
-            src={dark ? '/logo-white.png' : '/logo.png'}
+            className="logo theme-logo-light"
+            src="/logo.png"
+            alt="VorldX Adgorithm Lab"
+          />
+          <img
+            className="logo theme-logo-dark"
+            src="/logo-white.png"
             alt="VorldX Adgorithm Lab"
           />
           <div className="nav-mascot-scale" aria-hidden="true">

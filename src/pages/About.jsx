@@ -368,13 +368,11 @@ export default function About() {
                 style={{ cursor: 'pointer' }}
               >
                 <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '24px' }}>
-                  <motion.div 
-                    style={{ width: '80px', height: '80px', borderRadius: '22px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0px 8px 16px ${item.color}40)` }}
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: i * 0.15 }}
+                  <div 
+                    style={{ width: '80px', height: '80px', borderRadius: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0px 8px 16px ${item.color}40)` }}
                   >
-                    <img src={item.icon} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.4)' }} />
-                  </motion.div>
+                    <img src={item.icon} alt={item.title} width={80} height={80} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                  </div>
                 </div>
                 <h3>{item.title}</h3>
                 <p style={{ color: 'var(--text-soft)' }}>{item.desc}</p>

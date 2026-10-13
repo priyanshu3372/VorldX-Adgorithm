@@ -77,7 +77,10 @@ export default function Services() {
                 style={{ cursor: 'pointer' }}
               >
                 {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
-                  <img src={svc.icon} alt="" style={{ width: '80px', height: '80px', objectFit: 'contain', marginBottom: '16px' }} />
+                  <div style={{ width: '80px', height: '80px', marginBottom: '16px', position: 'relative' }}>
+                    <img src={svc.icon} alt="" className="theme-icon-light" width={80} height={80} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                    <img src={svc.iconDark || svc.icon} alt="" className="theme-icon-dark" width={80} height={80} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                  </div>
                 ) : (
                   <div className="ic" style={{ background: svc.gradient }}>{svc.icon}</div>
                 )}
@@ -112,8 +115,8 @@ export default function Services() {
                 transition={{ delay: i * 0.08, duration: 0.5 }}
                 whileHover={{ y: -8 }}
               >
-                <div style={{ width: '48px', height: '48px', borderRadius: '12px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0 8px 16px ${color}35)`, marginBottom: '20px' }}>
-                  <img src={icon} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.4)' }} />
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0 8px 16px ${color}35)`, marginBottom: '20px' }}>
+                  <img src={icon} alt={title} width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
                 </div>
                 <h3>{title}</h3>
                 <p style={{ color: 'var(--text-soft)', fontSize: '.9rem' }}>{desc}</p>

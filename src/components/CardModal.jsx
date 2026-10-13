@@ -68,8 +68,9 @@ function ShortModal({ data, onClose }) {
         {/* Header */}
         <div className="short-head">
           {typeof data.icon === 'string' && data.icon.includes('.png') ? (
-            <div style={{ width: '60px', height: '60px', borderRadius: '16px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <img src={data.icon} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.4)' }} />
+            <div style={{ width: '60px', height: '60px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, position: 'relative' }}>
+              <img src={data.icon} alt="" className="theme-icon-light" width={60} height={60} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+              <img src={data.iconDark || data.icon} alt="" className="theme-icon-dark" width={60} height={60} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
             </div>
           ) : (
             <div className="short-icon" style={{ background: data.gradient }}>{data.icon}</div>
@@ -141,8 +142,9 @@ function FullModal({ data, onClose }) {
         <div className="svc-left" style={{ background: data.gradient }}>
           {data.tag && <span className="svc-tag">{data.tag}</span>}
           {typeof data.icon === 'string' && data.icon.includes('.png') ? (
-            <div style={{ width: '120px', height: '120px', borderRadius: '32px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-              <img src={data.icon} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.4)' }} />
+            <div style={{ width: '120px', height: '120px', borderRadius: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px', position: 'relative' }}>
+              <img src={data.icon} alt="" className="theme-icon-light" width={120} height={120} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+              <img src={data.iconDark || data.icon} alt="" className="theme-icon-dark" width={120} height={120} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
             </div>
           ) : (
             <div className="svc-big-icon">{data.icon}</div>

@@ -35,6 +35,7 @@ export function Spotlight({ className, size = 240, springOptions = { bounce: 0 }
 
   useEffect(() => {
     if (!parentElement) return
+    if (typeof window !== 'undefined' && window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const onEnter = () => setIsHovered(true)
     const onLeave = () => setIsHovered(false)
     parentElement.addEventListener('mousemove', handleMouseMove)

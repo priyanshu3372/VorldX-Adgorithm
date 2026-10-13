@@ -15,8 +15,14 @@ export default function Background() {
     const mouse = { x: -9999, y: -9999 }
 
     const resize = () => {
-      W = c.width  = window.innerWidth
-      H = c.height = window.innerHeight
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      W = window.innerWidth
+      H = window.innerHeight
+      c.width  = Math.floor(W * dpr)
+      c.height = Math.floor(H * dpr)
+      c.style.width  = `${W}px`
+      c.style.height = `${H}px`
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
     const mkPt = () => ({
@@ -136,17 +142,28 @@ export default function Background() {
       ? cancelAnimationFrame(raf)
       : (raf = requestAnimationFrame(tick))
 
+    let resizeTimer = null
+    const onResizeDebounced = () => {
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        init()
+      }, 100)
+    }
+
     init()
     raf = requestAnimationFrame(tick)
 
-    window.addEventListener('resize',            init)
+    window.addEventListener('resize',            onResizeDebounced)
+    window.addEventListener('orientationchange', onResizeDebounced)
     window.addEventListener('mousemove',         onMouse)
     window.addEventListener('mouseleave',        onLeave)
     document.addEventListener('visibilitychange', onVis)
 
     return () => {
+      clearTimeout(resizeTimer)
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize',          init)
+      window.removeEventListener('resize',          onResizeDebounced)
+      window.removeEventListener('orientationchange', onResizeDebounced)
       window.removeEventListener('mousemove',       onMouse)
       window.removeEventListener('mouseleave',      onLeave)
       document.removeEventListener('visibilitychange', onVis)

@@ -77,15 +77,17 @@ function TiltBentoCard({ svc, i, openModal }) {
       {/* Top right faint number */}
       <div style={{
         position: 'absolute',
-        top: '24px',
-        right: '24px',
+        top: '20px',
+        right: '20px',
         fontSize: '52px',
         fontWeight: '800',
         color: 'var(--text-soft)',
         opacity: 0.15,
         zIndex: 0,
-        lineHeight: 1,
-        letterSpacing: '-2px'
+        lineHeight: 1.15,
+        letterSpacing: '-2px',
+        pointerEvents: 'none',
+        userSelect: 'none'
       }}>
         0{i + 1}
       </div>
@@ -114,31 +116,44 @@ function TiltBentoCard({ svc, i, openModal }) {
         }} />
 
         {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
-          <motion.img 
-            src={svc.icon} 
-            alt={svc.title} 
-            style={{ 
-              width: '230px', 
-              height: '230px', 
-              maxWidth: '100%', 
-              objectFit: 'contain', 
-              willChange: 'transform',
-              position: 'relative',
-              zIndex: 1
-            }}
-            animate={{ 
-              y: [0, -14, 0], 
-              x: [0, 6, -6, 0], 
-              rotateZ: [0, 5, -5, 0], 
-              scale: [1, 1.05, 1], 
-              filter: [
-                `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`, 
-                `drop-shadow(0px 22px 42px ${svc.color}75) brightness(1.2)`, 
-                `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`
-              ] 
-            }}
-            transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut', delay: i * 0.2 }}
-          />
+          <div style={{ width: '230px', height: '230px', maxWidth: '100%', position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img 
+              src={svc.icon} 
+              alt={svc.title} 
+              className="theme-icon-light"
+              width={230}
+              height={230}
+              style={{ 
+                width: '100%', 
+                height: '100%', 
+                maxWidth: '100%', 
+                objectFit: 'contain', 
+                aspectRatio: '1/1',
+                imageRendering: 'auto',
+                backfaceVisibility: 'hidden',
+                position: 'relative',
+                filter: `drop-shadow(0px 14px 28px ${svc.color}45)`
+              }}
+            />
+            <img 
+              src={svc.iconDark || svc.icon} 
+              alt={svc.title} 
+              className="theme-icon-dark"
+              width={230}
+              height={230}
+              style={{ 
+                width: '100%', 
+                height: '100%', 
+                maxWidth: '100%', 
+                objectFit: 'contain', 
+                aspectRatio: '1/1',
+                imageRendering: 'auto',
+                backfaceVisibility: 'hidden',
+                position: 'relative',
+                filter: `drop-shadow(0px 14px 28px ${svc.color}45)`
+              }}
+            />
+          </div>
         ) : (
           <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
         )}
@@ -358,15 +373,17 @@ export default function Home() {
                   {/* Top right faint number */}
                   <div style={{
                     position: 'absolute',
-                    top: '24px',
-                    right: '24px',
+                    top: '20px',
+                    right: '20px',
                     fontSize: '52px',
                     fontWeight: '800',
                     color: 'var(--text-soft)',
                     opacity: 0.15,
                     zIndex: 0,
-                    lineHeight: 1,
-                    letterSpacing: '-2px'
+                    lineHeight: 1.15,
+                    letterSpacing: '-2px',
+                    pointerEvents: 'none',
+                    userSelect: 'none'
                   }}>
                     0{i + 1}
                   </div>
@@ -395,31 +412,44 @@ export default function Home() {
                     }} />
 
                     {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
-                      <motion.img 
-                        src={svc.icon} 
-                        alt={svc.title} 
-                        style={{ 
-                          width: '230px', 
-                          height: '230px', 
-                          maxWidth: '100%', 
-                          objectFit: 'contain', 
-                          willChange: 'transform',
-                          position: 'relative',
-                          zIndex: 1
-                        }}
-                        animate={{ 
-                          y: [0, -14, 0], 
-                          x: [0, -6, 6, 0], 
-                          rotateZ: [0, -5, 5, 0], 
-                          scale: [1, 1.05, 1], 
-                          filter: [
-                            `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`, 
-                            `drop-shadow(0px 22px 42px ${svc.color}75) brightness(1.2)`, 
-                            `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`
-                          ] 
-                        }}
-                        transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut', delay: i * 0.2 }}
-                      />
+                      <div style={{ width: '230px', height: '230px', maxWidth: '100%', position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <img 
+                          src={svc.icon} 
+                          alt={svc.title} 
+                          className="theme-icon-light"
+                          width={230}
+                          height={230}
+                          style={{ 
+                            width: '100%', 
+                            height: '100%', 
+                            maxWidth: '100%', 
+                            objectFit: 'contain', 
+                            aspectRatio: '1/1',
+                            imageRendering: 'auto',
+                            backfaceVisibility: 'hidden',
+                            position: 'relative',
+                            filter: `drop-shadow(0px 14px 28px ${svc.color}45)`
+                          }}
+                        />
+                        <img 
+                          src={svc.iconDark || svc.icon} 
+                          alt={svc.title} 
+                          className="theme-icon-dark"
+                          width={230}
+                          height={230}
+                          style={{ 
+                            width: '100%', 
+                            height: '100%', 
+                            maxWidth: '100%', 
+                            objectFit: 'contain', 
+                            aspectRatio: '1/1',
+                            imageRendering: 'auto',
+                            backfaceVisibility: 'hidden',
+                            position: 'relative',
+                            filter: `drop-shadow(0px 14px 28px ${svc.color}45)`
+                          }}
+                        />
+                      </div>
                     ) : (
                       <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
                     )}
