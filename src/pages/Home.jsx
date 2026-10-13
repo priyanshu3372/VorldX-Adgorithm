@@ -90,21 +90,54 @@ function TiltBentoCard({ svc, i, openModal }) {
         0{i + 1}
       </div>
 
-      {/* Large centered 3D Icon with enhanced Moving/Shimmer Animation */}
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', marginBottom: '28px', marginTop: '12px' }}>
+      {/* Large centered 3D Icon with enhanced glow and expanded coverage */}
+      <div style={{ 
+        position: 'relative', 
+        zIndex: 1, 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center', 
+        marginBottom: '20px', 
+        marginTop: '6px',
+        minHeight: '230px'
+      }}>
+        {/* Ambient radial glow halo to cover the upper space */}
+        <div style={{
+          position: 'absolute',
+          width: '240px',
+          height: '240px',
+          borderRadius: '50%',
+          background: `radial-gradient(circle, ${svc.color}35 0%, ${svc.color}12 50%, transparent 72%)`,
+          filter: 'blur(28px)',
+          pointerEvents: 'none',
+          zIndex: 0
+        }} />
+
         {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
           <motion.img 
             src={svc.icon} 
             alt={svc.title} 
-            style={{ width: '160px', height: '160px', objectFit: 'contain', willChange: 'transform' }}
-            animate={{ 
-              y: [0, -20, 0], 
-              x: [0, 8, -8, 0], 
-              rotateZ: [0, 8, -8, 0], 
-              scale: [1, 1.12, 1], 
-              filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)', `drop-shadow(0px 20px 40px ${svc.color}70) brightness(1.25)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)'] 
+            style={{ 
+              width: '230px', 
+              height: '230px', 
+              maxWidth: '100%', 
+              objectFit: 'contain', 
+              willChange: 'transform',
+              position: 'relative',
+              zIndex: 1
             }}
-            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut', delay: i * 0.2 }}
+            animate={{ 
+              y: [0, -14, 0], 
+              x: [0, 6, -6, 0], 
+              rotateZ: [0, 5, -5, 0], 
+              scale: [1, 1.05, 1], 
+              filter: [
+                `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`, 
+                `drop-shadow(0px 22px 42px ${svc.color}75) brightness(1.2)`, 
+                `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`
+              ] 
+            }}
+            transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut', delay: i * 0.2 }}
           />
         ) : (
           <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
@@ -338,21 +371,54 @@ export default function Home() {
                     0{i + 1}
                   </div>
 
-                  {/* Large centered 3D Icon with enhanced Moving/Shimmer Animation */}
-                  <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'center', marginBottom: '28px', marginTop: '12px' }}>
+                  {/* Large centered 3D Icon with enhanced glow and expanded coverage */}
+                  <div style={{ 
+                    position: 'relative', 
+                    zIndex: 1, 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'center', 
+                    marginBottom: '20px', 
+                    marginTop: '6px',
+                    minHeight: '230px'
+                  }}>
+                    {/* Ambient radial glow halo to cover the upper space */}
+                    <div style={{
+                      position: 'absolute',
+                      width: '240px',
+                      height: '240px',
+                      borderRadius: '50%',
+                      background: `radial-gradient(circle, ${svc.color}35 0%, ${svc.color}12 50%, transparent 72%)`,
+                      filter: 'blur(28px)',
+                      pointerEvents: 'none',
+                      zIndex: 0
+                    }} />
+
                     {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
                       <motion.img 
                         src={svc.icon} 
                         alt={svc.title} 
-                        style={{ width: '160px', height: '160px', objectFit: 'contain', willChange: 'transform' }}
-                        animate={{ 
-                          y: [0, -20, 0], 
-                          x: [0, -8, 8, 0], 
-                          rotateZ: [0, -8, 8, 0], 
-                          scale: [1, 1.12, 1], 
-                          filter: ['drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)', `drop-shadow(0px 20px 40px ${svc.color}70) brightness(1.25)`, 'drop-shadow(0px 0px 0px rgba(0,0,0,0)) brightness(1)'] 
+                        style={{ 
+                          width: '230px', 
+                          height: '230px', 
+                          maxWidth: '100%', 
+                          objectFit: 'contain', 
+                          willChange: 'transform',
+                          position: 'relative',
+                          zIndex: 1
                         }}
-                        transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut', delay: i * 0.2 }}
+                        animate={{ 
+                          y: [0, -14, 0], 
+                          x: [0, -6, 6, 0], 
+                          rotateZ: [0, -5, 5, 0], 
+                          scale: [1, 1.05, 1], 
+                          filter: [
+                            `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`, 
+                            `drop-shadow(0px 22px 42px ${svc.color}75) brightness(1.2)`, 
+                            `drop-shadow(0px 8px 18px ${svc.color}25) brightness(1)`
+                          ] 
+                        }}
+                        transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut', delay: i * 0.2 }}
                       />
                     ) : (
                       <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
