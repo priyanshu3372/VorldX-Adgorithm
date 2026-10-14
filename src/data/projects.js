@@ -5,8 +5,8 @@ export const PROJECTS = [
     category: ['Branding', 'Web & Digital'],
     tags: ['BRAND IDENTITY', 'WEBSITE'],
     shortDesc: 'A modern brand and digital experience for a premium carpet brand.',
-    cover: '/projects/covers/wovenwarp.svg',
-    heroImage: '/projects/wovenwarp/hero.svg',
+    cover: '/projects/covers/wovenwarp.png',
+    heroImage: '/projects/wovenwarp/hero.png',
     tagline: 'Tradition Woven for Modern Spaces',
     meta: {
       servicesTop: 'Brand Strategy • Naming • Visual Identity • Website Design • Product Photography',
@@ -76,7 +76,7 @@ export const PROJECTS = [
       title: 'Website Design',
       number: '05',
       desc: 'A clean, elegant and product-focused website to showcase their carpets, collections and brand story.',
-      mockupImage: '/projects/wovenwarp/mockup.svg',
+      mockupImage: '/projects/wovenwarp/mockup.png',
       liveUrl: 'https://wovenwarp.com',
     },
     creativeDeliverables: {

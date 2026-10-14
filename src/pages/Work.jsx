@@ -83,6 +83,7 @@ export default function Work() {
                 <motion.article
                   layout
                   key={project.slug}
+                  className="work-grid-item"
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
