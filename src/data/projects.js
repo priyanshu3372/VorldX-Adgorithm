@@ -290,10 +290,10 @@ export const PROJECTS = [
       number: '06',
       desc: 'Over 60 video lessons, interactive 3D assets, certification cards and downloadable summaries.',
       tiles: [
-        { type: 'image', image: '/projects/covers/healthcare.svg', alt: '3D Surgery' },
-        { type: 'image', image: '/projects/covers/healthcare.svg', alt: 'Dashboard' },
-        { type: 'image', image: '/projects/covers/healthcare.svg', alt: 'Certificates' },
-        { type: 'video', image: '/projects/covers/healthcare.svg', alt: 'Showreel' },
+        { type: 'image', image: '/projects/healthcare/deliv-1.jpg', alt: '3D Cardiac Simulation' },
+        { type: 'image', image: '/projects/healthcare/deliv-2.jpg', alt: 'LMS Platform Dashboard' },
+        { type: 'image', image: '/projects/healthcare/deliv-3.jpg', alt: 'CME Medical Certification' },
+        { type: 'video', image: '/projects/healthcare/deliv-4.jpg', alt: '4K Surgical Showreel' },
       ],
     },
     outcome: {
