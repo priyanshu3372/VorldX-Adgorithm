@@ -393,10 +393,10 @@ export const PROJECTS = [
       number: '06',
       desc: 'Over 120 dish photos, heritage wall frames, packaging boxes and viral food reels.',
       tiles: [
-        { type: 'image', image: '/projects/covers/prakash.svg', alt: 'Thali Shoot' },
-        { type: 'image', image: '/projects/covers/prakash.svg', alt: 'Heritage Wall' },
-        { type: 'image', image: '/projects/covers/prakash.svg', alt: 'QR Menu' },
-        { type: 'video', image: '/projects/covers/prakash.svg', alt: 'Culinary Reel' },
+        { type: 'image', image: '/projects/prakash/deliv-1.jpg', alt: 'Royal Thali Shoot' },
+        { type: 'image', image: '/projects/prakash/deliv-2.jpg', alt: 'Heritage Wall Dining' },
+        { type: 'image', image: '/projects/prakash/deliv-3.jpg', alt: 'Custom QR Digital Stand' },
+        { type: 'video', image: '/projects/prakash/deliv-4.jpg', alt: 'Masterchef Culinary Reel' },
       ],
     },
     outcome: {
