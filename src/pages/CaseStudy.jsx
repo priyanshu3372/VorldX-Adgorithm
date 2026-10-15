@@ -91,8 +91,14 @@ export default function CaseStudy() {
       <div className="container">
         {/* Back to all projects */}
         <div className="cs-back-bar">
-          <Link to="/work" className="cs-back-link">
-            ← Back to all projects
+          <Link to="/work" className="cs-back-btn">
+            <span className="cs-back-icon-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </span>
+            <span className="cs-back-text">Back to all projects</span>
           </Link>
         </div>
 

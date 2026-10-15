@@ -20,7 +20,7 @@ export const PROJECTS = [
       title: 'The Challenge',
       number: '01',
       desc: 'The client had a traditional business with good products but lacked a distinctive brand identity and a modern digital presence. Their existing name and visual identity did not reflect the quality, heritage and modern appeal of their carpets.',
-      image: '/projects/wovenwarp/challenge.svg',
+      image: '/projects/wovenwarp/challenge.jpg',
     },
     approach: {
       title: 'Our Approach',
@@ -108,8 +108,8 @@ export const PROJECTS = [
     category: ['Branding', 'Content Production', 'Marketing'],
     tags: ['BRANDING', 'DIGITAL', 'CONTENT'],
     shortDesc: 'Complete brand identity and digital platform for a medical campus café.',
-    cover: '/projects/covers/medcafe.svg',
-    heroImage: '/projects/covers/medcafe.svg',
+    cover: '/projects/covers/medcafe.jpg',
+    heroImage: '/projects/covers/medcafe.jpg',
     tagline: 'Nutritious Fuel for Medical Minds',
     meta: {
       servicesTop: 'Brand Strategy • Packaging Design • Mobile Ordering • Content Marketing',
@@ -123,7 +123,7 @@ export const PROJECTS = [
       title: 'The Challenge',
       number: '01',
       desc: 'Medical professionals and students needed quick, nutritious meals 24/7 without navigating slow queues or uninspiring cafeteria environments.',
-      image: '/projects/covers/medcafe.svg',
+      image: '/projects/covers/medcafe.jpg',
     },
     approach: {
       title: 'Our Approach',
@@ -151,7 +151,7 @@ export const PROJECTS = [
         name: 'MedCafé',
         subtitle: 'Nutrition & Coffee in Campus',
         desc: 'Modern healthcare dining with mobile pickup and premium branding.',
-        image: '/projects/covers/medcafe.svg',
+        image: '/projects/covers/medcafe.jpg',
       },
     },
     brandIdentity: {
@@ -179,7 +179,7 @@ export const PROJECTS = [
       title: 'Website & App',
       number: '05',
       desc: 'A seamless web experience allowing fast ordering, weekly meal subscriptions, and live kitchen tracking.',
-      mockupImage: '/projects/covers/medcafe.svg',
+      mockupImage: '/projects/covers/medcafe.jpg',
       liveUrl: '#',
     },
     creativeDeliverables: {
