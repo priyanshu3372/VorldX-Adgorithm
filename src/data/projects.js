@@ -520,8 +520,8 @@ export const PROJECTS = [
     category: ['Branding', 'Web & Digital', 'AI Solutions'],
     tags: ['BRAND IDENTITY', 'WEBSITE'],
     shortDesc: 'Our own brand identity and digital experience.',
-    cover: '/projects/covers/adgorithm-brand.svg',
-    heroImage: '/projects/covers/adgorithm-brand.svg',
+    cover: '/projects/covers/adgorithm-brand.jpg',
+    heroImage: '/projects/covers/adgorithm-brand.jpg',
     tagline: 'Where Creativity Meets Intelligence',
     meta: {
       servicesTop: 'Brand Strategy • 3D Motion • Interactive Web • Design System • Marketing OS',
@@ -535,7 +535,7 @@ export const PROJECTS = [
       title: 'The Challenge',
       number: '01',
       desc: 'Create an unmistakable agency brand that balances futuristic AI computing with human creative craftsmanship.',
-      image: '/projects/covers/adgorithm-brand.svg',
+      image: '/projects/covers/adgorithm-brand.jpg',
     },
     approach: {
       title: 'Our Approach',
@@ -563,7 +563,7 @@ export const PROJECTS = [
         name: 'Adgorithm Lab',
         subtitle: 'Full Brand Ecosystem',
         desc: 'Comprehensive visual system, 3D web experience and automated workflows.',
-        image: '/projects/covers/adgorithm-brand.svg',
+        image: '/projects/covers/adgorithm-brand.jpg',
       },
     },
     brandIdentity: {
@@ -591,7 +591,7 @@ export const PROJECTS = [
       title: 'Interactive Web Experience',
       number: '05',
       desc: 'Cutting-edge digital presence powered by React, Framer Motion, Lenis smooth scrolling and dark/light adaptive aesthetics.',
-      mockupImage: '/projects/covers/adgorithm-brand.svg',
+      mockupImage: '/projects/covers/adgorithm-brand.jpg',
       liveUrl: 'https://vorldx.com',
     },
     creativeDeliverables: {
