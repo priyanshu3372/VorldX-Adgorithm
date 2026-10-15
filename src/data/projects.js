@@ -247,7 +247,7 @@ export const PROJECTS = [
         tag: 'Before',
         name: 'Static Textbooks',
         desc: 'Dry PDFs and slide decks with low student retention.',
-        image: '/projects/covers/healthcare.svg',
+        image: '/projects/healthcare/before.jpg',
       },
       after: {
         tag: 'After',
@@ -453,7 +453,7 @@ export const PROJECTS = [
         tag: 'Before',
         name: 'Fragmented Tools',
         desc: 'Clunky spreadsheets and scattered messaging apps.',
-        image: '/projects/covers/drsdoc.svg',
+        image: '/projects/drsdoc/before.jpg',
       },
       after: {
         tag: 'After',
@@ -481,7 +481,7 @@ export const PROJECTS = [
         { color: '#0f172a', name: 'Dark Slate' },
         { color: '#f8fafc', name: 'Cloud Light' },
       ],
-      patternImage: '/projects/covers/drsdoc.svg',
+      patternImage: '/projects/drsdoc/pattern.jpg',
       guidelinesUrl: '#',
     },
     websiteDesign: {
@@ -496,10 +496,10 @@ export const PROJECTS = [
       number: '06',
       desc: 'Over 80 app screens, responsive design system tokens, physician onboarding deck and security explainer animations.',
       tiles: [
-        { type: 'image', image: '/projects/covers/drsdoc.svg', alt: 'App Dashboard' },
-        { type: 'image', image: '/projects/covers/drsdoc.svg', alt: 'Design Tokens' },
-        { type: 'image', image: '/projects/covers/drsdoc.svg', alt: 'Patient View' },
-        { type: 'video', image: '/projects/covers/drsdoc.svg', alt: 'App Demo' },
+        { type: 'image', image: '/projects/drsdoc/deliv-1.jpg', alt: 'App Dashboard UI' },
+        { type: 'image', image: '/projects/drsdoc/deliv-2.jpg', alt: 'Brand Identity System' },
+        { type: 'image', image: '/projects/drsdoc/deliv-3.jpg', alt: 'Clinic Consultation Desk' },
+        { type: 'video', image: '/projects/drsdoc/deliv-4.jpg', alt: 'Interactive App Demo' },
       ],
     },
     outcome: {
