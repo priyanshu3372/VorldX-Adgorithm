@@ -211,8 +211,8 @@ export const PROJECTS = [
     category: ['Content Production', 'Web & Digital'],
     tags: ['VIDEO PRODUCTION', 'DIGITAL'],
     shortDesc: 'Cinematic and educational content for medical professionals.',
-    cover: '/projects/covers/healthcare.svg',
-    heroImage: '/projects/covers/healthcare.svg',
+    cover: '/projects/covers/healthcare.jpg',
+    heroImage: '/projects/covers/healthcare.jpg',
     tagline: 'Empowering Clinicians with Precision Knowledge',
     meta: {
       servicesTop: 'Video Production • 3D Animation • Curriculum Platform • Instructional Design',
@@ -226,7 +226,7 @@ export const PROJECTS = [
       title: 'The Challenge',
       number: '01',
       desc: 'Medical learners struggled with outdated 2D textbook diagrams for complex surgical and anatomical procedures.',
-      image: '/projects/covers/healthcare.svg',
+      image: '/projects/covers/healthcare.jpg',
     },
     approach: {
       title: 'Our Approach',
@@ -254,7 +254,7 @@ export const PROJECTS = [
         name: 'Cinematic LMS',
         subtitle: 'Interactive 3D Video Modules',
         desc: 'Immersive simulation modules boosting clinical comprehension.',
-        image: '/projects/covers/healthcare.svg',
+        image: '/projects/covers/healthcare.jpg',
       },
     },
     brandIdentity: {
@@ -282,7 +282,7 @@ export const PROJECTS = [
       title: 'Platform Design',
       number: '05',
       desc: 'An intuitive learning management portal with 4K video player, quiz milestones and progress tracking.',
-      mockupImage: '/projects/covers/healthcare.svg',
+      mockupImage: '/projects/covers/healthcare.jpg',
       liveUrl: '#',
     },
     creativeDeliverables: {
