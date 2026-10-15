@@ -314,8 +314,8 @@ export const PROJECTS = [
     category: ['Branding', 'Marketing', 'Content Production'],
     tags: ['BRANDING', 'MARKETING'],
     shortDesc: 'Digital presence and brand refresh for a legacy restaurant in Mirzapur.',
-    cover: '/projects/covers/prakash.svg',
-    heroImage: '/projects/covers/prakash.svg',
+    cover: '/projects/covers/prakash.jpg',
+    heroImage: '/projects/covers/prakash.jpg',
     tagline: 'Four Decades of Authentic Taste, Reimagined',
     meta: {
       servicesTop: 'Brand Refresh • Menu Engineering • Food Photography • Hyperlocal SEO',
@@ -329,7 +329,7 @@ export const PROJECTS = [
       title: 'The Challenge',
       number: '01',
       desc: 'A 40-year reputation had massive local love, but zero modern digital footprint, missing travelers and online delivery customers.',
-      image: '/projects/covers/prakash.svg',
+      image: '/projects/covers/prakash.jpg',
     },
     approach: {
       title: 'Our Approach',
@@ -357,7 +357,7 @@ export const PROJECTS = [
         name: 'Prakash Bhojnalay',
         subtitle: 'Heritage Dining Since 1984',
         desc: 'Vibrant online presence with QR menus and #1 local food ranking.',
-        image: '/projects/covers/prakash.svg',
+        image: '/projects/covers/prakash.jpg',
       },
     },
     brandIdentity: {
@@ -385,7 +385,7 @@ export const PROJECTS = [
       title: 'Digital Menu & Experience',
       number: '05',
       desc: 'Mobile-first QR digital menu with real photos of dishes, dietary tags and instant WhatsApp table reservations.',
-      mockupImage: '/projects/covers/prakash.svg',
+      mockupImage: '/projects/covers/prakash.jpg',
       liveUrl: '#',
     },
     creativeDeliverables: {
