@@ -417,8 +417,8 @@ export const PROJECTS = [
     category: ['Web & Digital', 'AI Solutions'],
     tags: ['BRANDING', 'WEBSITE'],
     shortDesc: 'A consulting platform for healthcare professionals.',
-    cover: '/projects/covers/drsdoc.svg',
-    heroImage: '/projects/covers/drsdoc.svg',
+    cover: '/projects/covers/drsdoc.jpg',
+    heroImage: '/projects/covers/drsdoc.jpg',
     tagline: 'Clinical Expertise, Scaled Seamlessly',
     meta: {
       servicesTop: 'SaaS UX • Design System • Teleconsulting • HIPAA-Compliant Flow',
@@ -432,7 +432,7 @@ export const PROJECTS = [
       title: 'The Challenge',
       number: '01',
       desc: 'Doctors spent hours navigating clunky electronic health record interfaces instead of focusing on direct clinical consultations.',
-      image: '/projects/covers/drsdoc.svg',
+      image: '/projects/covers/drsdoc.jpg',
     },
     approach: {
       title: 'Our Approach',
@@ -460,7 +460,7 @@ export const PROJECTS = [
         name: "Dr's Doc",
         subtitle: 'Intelligent Clinical Consulting',
         desc: 'Unified, secure and effortless medical consultation experience.',
-        image: '/projects/covers/drsdoc.svg',
+        image: '/projects/covers/drsdoc.jpg',
       },
     },
     brandIdentity: {
@@ -488,7 +488,7 @@ export const PROJECTS = [
       title: 'Web Application UI',
       number: '05',
       desc: 'A responsive web application with zero friction appointment booking, encrypted document vault and patient timeline.',
-      mockupImage: '/projects/covers/drsdoc.svg',
+      mockupImage: '/projects/covers/drsdoc.jpg',
       liveUrl: '#',
     },
     creativeDeliverables: {
