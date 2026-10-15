@@ -337,17 +337,6 @@ export default function CaseStudy() {
                 </div>
                 <p className="cs-section-desc">{project.websiteDesign.desc}</p>
               </div>
-              {project.websiteDesign.liveUrl && (
-                <a
-                  href={project.websiteDesign.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cs-header-btn"
-                  onClick={(e) => project.websiteDesign.liveUrl === '#' && e.preventDefault()}
-                >
-                  View Live Website →
-                </a>
-              )}
             </div>
 
             <div className="cs-mockup-frame">

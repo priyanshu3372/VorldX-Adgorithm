@@ -378,7 +378,7 @@ export const PROJECTS = [
         { color: '#451a03', name: 'Charcoal Earth' },
         { color: '#fffbeb', name: 'Warm Cream' },
       ],
-      patternImage: '/projects/covers/prakash.svg',
+      patternImage: '/projects/prakash/pattern.jpg',
       guidelinesUrl: '#',
     },
     websiteDesign: {
