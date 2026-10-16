@@ -70,10 +70,11 @@
 [data-theme="dark"] .cursor-dot { background: var(--teal); }
 [data-theme="dark"] .cursor-ring { border-color: rgba(34, 211, 238, 0.5); }
 
-/* Theme-aware logo swap (dark-text logo on light bg, white-text logo on dark bg) */
-.theme-logo-dark { display: none; }
-[data-theme="dark"] .theme-logo-light { display: none; }
-[data-theme="dark"] .theme-logo-dark { display: block; }
+/* Logo display: Always use the full color logo in both light and dark mode per design */
+.theme-logo-dark { display: none !important; }
+.theme-logo-light { display: block !important; }
+[data-theme="dark"] .theme-logo-light { display: block !important; }
+[data-theme="dark"] .theme-logo-dark { display: none !important; }
 .theme-icon-dark { display: none !important; }
 [data-theme="dark"] .theme-icon-light { display: none !important; }
 [data-theme="dark"] .theme-icon-dark { display: block !important; }
@@ -174,24 +175,25 @@ ul { list-style: none; }
   position: sticky; top: 0; z-index: 1000;
   background: url('/navbar-bg.png') center / cover no-repeat;
   border-bottom: 1px solid var(--border);
-  transition: background .3s ease, border-color .3s ease;
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  will-change: height;
 }
 .nav-inner {
-  display: flex; align-items: center; justify-content: space-between; height: 150px;
+  display: flex; align-items: center; justify-content: space-between; height: 140px;
   transition: height .35s cubic-bezier(.2,.8,.3,1);
 }
-.navbar--compact .nav-inner { height: 84px; }
+.navbar--compact .nav-inner { height: 72px; }
 /* flex-shrink:0 — without it, Chromium's automatic-minimum-size calc for
    this nested flex container (a width:auto/height:fixed <img> two levels
    deep) collapses to 0 instead of the logo's real content size whenever
    the navbar row is tight (roughly 641–1023px), making the logo vanish. */
 .brand { position: relative; display: flex; align-items: center; gap: 10px; font-weight: 800; flex-shrink: 0; }
 .brand .logo {
-  height: 144px; width: auto; object-fit: contain;
+  height: 130px; width: auto; object-fit: contain;
   transition: transform .3s ease, height .35s cubic-bezier(.2,.8,.3,1);
 }
 .brand:hover .logo { transform: scale(1.06); }
-.navbar--compact .brand .logo { height: 66px; }
+.navbar--compact .brand .logo { height: 58px; }
 
 /* Mascot beside the logo — a small crop+scale rig instead of just a bigger
    <img>, so the character reads as a prominent illustration rather than a
@@ -1091,12 +1093,11 @@ ul { list-style: none; }
    viewport it no longer fits and was overflowing/crushing the logo. Cutoff
    raised to 1100px to give tablets breathing room per spec. */
 @media (max-width: 1099px) {
-  /* Shrink the navbar + logo — 150px/144px was sized for desktop and ate
-     a huge share of a small/medium viewport's height/width. */
-  .nav-inner { height: 76px; }
-  .navbar--compact .nav-inner { height: 64px; }
-  .brand .logo { height: 46px; }
-  .navbar--compact .brand .logo { height: 38px; }
+  /* Shrink the navbar + logo for tablets and mobile */
+  .nav-inner { height: 74px; }
+  .navbar--compact .nav-inner { height: 60px; }
+  .brand .logo { height: 48px; width: auto; }
+  .navbar--compact .brand .logo { height: 40px; }
 
   /* Anchored to the navbar itself (top:100%) instead of a hardcoded pixel
      offset, so the dropdown always sits flush under the navbar no matter
@@ -1105,19 +1106,49 @@ ul { list-style: none; }
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; gap: 0; background: var(--surface); border-bottom: 1px solid var(--border);
     transform: translateY(-150%); transition: transform .3s ease; padding: 10px 0; z-index: 999;
-    max-height: calc(100vh - 76px);
-    max-height: calc(100dvh - 76px);
+    max-height: calc(100vh - 74px);
+    max-height: calc(100dvh - 74px);
     overflow-y: auto;
   }
   .nav-links.open { transform: translateY(0); }
   .nav-links a { padding: 14px 22px; width: 100%; color: var(--text); }
   [data-theme="dark"] .nav-links a { color: var(--text); }
-  .nav-cta { gap: 10px; }
-  .nav-cta .btn.nav-cta-btn { padding: 10px 16px; font-size: .84rem; }
+  .nav-cta { gap: 10px; align-items: center; }
+  .nav-cta .btn.nav-cta-btn { padding: 8px 14px; font-size: .82rem; white-space: nowrap; }
   .hamburger { display: flex; }
 }
 
 @media (max-width: 640px) {
+  .nav-inner { height: 68px; }
+  .navbar--compact .nav-inner { height: 56px; }
+  .brand .logo { height: 42px; }
+  .navbar--compact .brand .logo { height: 35px; }
+  .nav-cta { gap: 8px; }
+  .nav-cta .theme-slider {
+    width: 48px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 2px !important;
+  }
+  .nav-cta .theme-slider-knob {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .nav-cta .theme-slider-icon {
+    font-size: .65rem !important;
+  }
+  .nav-cta .btn.nav-cta-btn {
+    padding: 7px 11px;
+    font-size: .78rem;
+    border-radius: 8px;
+  }
+  .hamburger {
+    padding: 6px;
+    gap: 4px;
+  }
+  .hamburger span {
+    width: 20px;
+  }
   .cards, .stats-grid, .mvv, .blog-grid, .perks, .form-row { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr; }
   .bento-large { grid-column: span 1; }
@@ -1149,8 +1180,20 @@ ul { list-style: none; }
 }
 
 @media (max-width: 400px) {
-  .nav-cta { gap: 8px; }
-  .nav-cta .btn.nav-cta-btn { padding: 9px 12px; font-size: .78rem; }
+  .brand .logo { height: 38px; }
+  .navbar--compact .brand .logo { height: 32px; }
+  .nav-cta { gap: 6px; }
+  .nav-cta .btn.nav-cta-btn { padding: 6px 9px; font-size: .74rem; }
+  .nav-cta .theme-slider {
+    width: 44px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    padding: 2px !important;
+  }
+  .nav-cta .theme-slider-knob {
+    width: 18px !important;
+    height: 18px !important;
+  }
 }
 
 /* Buttons carry dynamic-length labels (plan names, CTA copy) — keep them

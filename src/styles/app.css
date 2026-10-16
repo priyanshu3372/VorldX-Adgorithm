@@ -2067,7 +2067,6 @@ body::after {
   .modal-close,
   .svc-close,
   .hamburger,
-  .theme-slider,
   .socials a {
     min-height: 44px;
     display: inline-flex;

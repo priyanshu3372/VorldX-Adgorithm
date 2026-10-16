@@ -72,8 +72,8 @@ export default function Navbar() {
   return (
     <Fragment>
     <nav
-      className="navbar"
-      style={scrolled ? { boxShadow: '0 2px 30px rgba(0,0,0,.14)' } : {}}
+      className={`navbar${scrolled ? ' navbar--compact' : ''}`}
+      style={scrolled ? { boxShadow: '0 8px 32px rgba(99,102,241,.18)' } : {}}
     >
       <span className="nav-progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container nav-inner">
@@ -180,7 +180,7 @@ export default function Navbar() {
     {/* Robot mascot — deliberately NOT a descendant of <nav>. It's a fully
         independent, viewport-fixed layer (see .nav-robot-fixed), so it can
         never affect the navbar's box, width, or push its flex children. */}
-    <div className="nav-robot-fixed" aria-hidden="true">
+    <div className={`nav-robot-fixed${scrolled ? ' is-compact' : ''}`} aria-hidden="true">
       <motion.div
         className="nav-robot-slide"
         variants={robotSlideVariants}
