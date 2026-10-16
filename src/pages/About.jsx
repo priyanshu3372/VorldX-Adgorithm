@@ -221,34 +221,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Meet the Team */}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="team-grid">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="eyebrow">The People Behind It</span>
-              <h2>Meet the <span className="gradient-text">Team</span></h2>
-              <p style={{ color: 'var(--text-soft)', marginTop: 16 }}>
-                A small, driven crew of creators, strategists and engineers building the future of AI-powered growth.
-              </p>
-            </motion.div>
-            <motion.div
-              className="team-photo-wrap"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-            >
-              <img src="/group-photo.png" alt="The Vorldx Adgorithm Lab team" className="team-photo" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
+
 
       {/* What We Do / Why Choose Us / Why Work With Us — laid out directly, no card, no click */}
       <section className="section" style={{ paddingTop: 0 }}>
@@ -367,11 +340,9 @@ export default function About() {
                 onKeyDown={(e) => e.key === 'Enter' && openModal(item)}
                 style={{ cursor: 'pointer' }}
               >
-                <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '24px' }}>
-                  <div 
-                    style={{ width: '80px', height: '80px', borderRadius: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0px 8px 16px ${item.color}40)` }}
-                  >
-                    <img src={item.icon} alt={item.title} width={80} height={80} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '22px' }}>
+                  <div className="mvv-icon-badge" style={{ '--accent-glow': `${item.color}30` }}>
+                    <img src={item.icon} alt={item.title} className="mvv-icon-img" />
                   </div>
                 </div>
                 <h3>{item.title}</h3>

@@ -275,7 +275,7 @@ export const PROJECTS = [
         { color: '#0f172a', name: 'Navy Depth' },
         { color: '#ffffff', name: 'Bright Pure' },
       ],
-      patternImage: '/projects/covers/healthcare.svg',
+      patternImage: '/projects/healthcare/pattern.jpg',
       guidelinesUrl: '#',
     },
     websiteDesign: {
