@@ -75,7 +75,6 @@ export default function Navbar() {
       className={`navbar${scrolled ? ' navbar--compact' : ''}`}
       style={scrolled ? { boxShadow: '0 8px 32px rgba(99,102,241,.18)' } : {}}
     >
-      <span className="nav-progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container nav-inner">
 
         <Link to="/" className="brand">

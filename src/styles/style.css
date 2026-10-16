@@ -44,7 +44,7 @@
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.60);
 }
 [data-theme="dark"] .scroll-progress-bar { display: none !important; }
-[data-theme="dark"] .navbar { border-top: none !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
+[data-theme="dark"] .navbar { border: none !important; box-shadow: none; }
 [data-theme="dark"] .nav-links a { color: #1e293b; font-weight: 600; }
 [data-theme="dark"] .brand small { color: #1e293b; }
 [data-theme="dark"] .hamburger span { background: #1e293b; }
@@ -176,7 +176,7 @@ ul { list-style: none; }
 .navbar {
   position: sticky; top: 0; z-index: 1000;
   background: url('/navbar-bg.png') center / cover no-repeat;
-  border-bottom: 1px solid var(--border);
+  border: none !important;
   transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
   will-change: height;
 }
