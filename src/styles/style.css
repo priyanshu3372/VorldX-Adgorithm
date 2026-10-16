@@ -43,6 +43,8 @@
   --shadow:    0 10px 40px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.60);
 }
+[data-theme="dark"] .scroll-progress-bar { display: none !important; }
+[data-theme="dark"] .navbar { border-top: none !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
 [data-theme="dark"] .nav-links a { color: #1e293b; font-weight: 600; }
 [data-theme="dark"] .brand small { color: #1e293b; }
 [data-theme="dark"] .hamburger span { background: #1e293b; }
