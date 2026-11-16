@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useSearchParams } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { SITE_URL } from '../config/site'
 
 const page = {
   initial: { opacity: 0, y: 16 },
@@ -74,12 +75,12 @@ export default function Contact() {
   const contactJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Contact Vorldx Adgorithm Lab',
-    description: 'Get in touch with Vorldx Adgorithm Lab. We respond within 24 hours.',
-    url: 'https://vorldx.com/contact',
+    name: 'Contact VorldX Adgorithm Lab',
+    description: 'Get in touch with VorldX Adgorithm Lab. We respond within 24 hours.',
+    url: `${SITE_URL}/contact`,
     mainEntity: {
       '@type': 'Organization',
-      name: 'Vorldx Adgorithm Lab',
+      name: 'VorldX Adgorithm Lab',
       email: 'adgorithminfo@gmail.com',
     },
   }
@@ -87,15 +88,15 @@ export default function Contact() {
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Contact Us | Vorldx Adgorithm Lab — Start Your Project"
-        description="Get in touch with Vorldx Adgorithm Lab. Tell us about your project, goals and timeline — we respond within 24 hours."
+        title="Contact Us | VorldX Adgorithm Lab — Start Your Project"
+        description="Contact VorldX Adgorithm Lab to discuss your digital project, AI automation, or brand growth. Tell us your goals and get a response within 24 hours."
         path="/contact"
         jsonLd={contactJsonLd}
       />
       <section className="page-head">
         <div className="container">
-          <h1>Get In Touch</h1>
-          <p>Tell us about your project — we respond within 24 hours.</p>
+          <h1>Contact VorldX Adgorithm Lab</h1>
+          <p>Tell us about your brand goals, project scope, and timeline. Our team will review your inquiry and get back to you within 24 hours.</p>
         </div>
       </section>
 
@@ -109,16 +110,16 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h3 style={{ marginBottom: 24, fontWeight: 800, fontSize: '1.4rem' }}>Let's build something great together.</h3>
+              <h2 style={{ marginBottom: 24, fontWeight: 800, fontSize: '1.4rem' }}>Let's build something great together.</h2>
               {INFO.map(({ icon, title, value }) => (
                 <div key={title} className="info-row">
                   <div className="ic" style={{ background: 'var(--grad)', color: '#fff', margin: 0, flexShrink: 0 }}>{icon}</div>
-                  <div><h4>{title}</h4><p>{value}</p></div>
+                  <div><h3 style={{ fontSize: '.95rem' }}>{title}</h3><p>{value}</p></div>
                 </div>
               ))}
               {/* FAQ */}
               <div className="faq" style={{ marginTop: 36 }}>
-                <h4 style={{ marginBottom: 14, fontWeight: 700 }}>Frequently Asked</h4>
+                <h2 style={{ marginBottom: 14, fontWeight: 700, fontSize: '1rem' }}>Frequently Asked</h2>
                 {FAQS.map((faq, i) => (
                   <div key={i} className={`faq-item${openFaq === i ? ' open' : ''}`}>
                     <button className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)}>

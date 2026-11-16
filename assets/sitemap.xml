@@ -1,47 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://vorldx.com/</loc>
+    <loc>https://vorldxadgorithm.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/about</loc>
+    <loc>https://vorldxadgorithm.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/services</loc>
+    <loc>https://vorldxadgorithm.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/pricing</loc>
+    <loc>https://vorldxadgorithm.com/pricing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/work</loc>
+    <loc>https://vorldxadgorithm.com/work</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/work/wovenwarp</loc>
+    <loc>https://vorldxadgorithm.com/work/wovenwarp</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/blog</loc>
+    <loc>https://vorldxadgorithm.com/work/medcafe</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vorldxadgorithm.com/work/healthcare-education</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vorldxadgorithm.com/work/prakash-bhojnalay</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vorldxadgorithm.com/work/drs-doc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vorldxadgorithm.com/work/adgorithm-internal-brand</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vorldxadgorithm.com/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/careers</loc>
+    <loc>https://vorldxadgorithm.com/careers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://vorldx.com/contact</loc>
+    <loc>https://vorldxadgorithm.com/contact</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

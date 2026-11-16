@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { SITE_URL } from '../config/site'
 import { PROJECTS } from '../data/projects'
 
 const pageVariants = {
@@ -63,13 +64,13 @@ export default function CaseStudy() {
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${project.title} — Case Study | Vorldx Adgorithm Lab`,
+    headline: `${project.title} — Case Study | VorldX Adgorithm Lab`,
     description: project.shortDesc,
-    image: `https://vorldx.com${project.heroImage || project.cover}`,
-    url: `https://vorldx.com/work/${project.slug}`,
+    image: `${SITE_URL}${project.heroImage || project.cover}`,
+    url: `${SITE_URL}/work/${project.slug}`,
     publisher: {
       '@type': 'Organization',
-      name: 'Vorldx Adgorithm Lab',
+      name: 'VorldX Adgorithm Lab',
     },
   }
 
@@ -82,7 +83,7 @@ export default function CaseStudy() {
       className="cs-page"
     >
       <SEO
-        title={`${project.title} — Case Study | Vorldx Adgorithm Lab`}
+        title={`${project.title} — Case Study | VorldX Adgorithm Lab`}
         description={project.shortDesc}
         path={`/work/${project.slug}`}
         jsonLd={caseStudyJsonLd}
@@ -107,8 +108,9 @@ export default function CaseStudy() {
           <div className="cs-hero-media">
             <img
               src={project.heroImage || project.cover}
-              alt={project.title}
+              alt={`${project.title} — Case Study Hero`}
               className="cs-hero-img"
+              fetchpriority="high"
               width={1200}
               height={600}
             />
@@ -223,7 +225,7 @@ export default function CaseStudy() {
                 <span className="cs-ba-corner-tag before">Before</span>
                 <img
                   src={project.beforeAfter.before.image}
-                  alt="Before"
+                  alt={`${project.title} — ${project.beforeAfter.before.name} (Before)`}
                   loading="lazy"
                   width={500}
                   height={360}
@@ -233,7 +235,7 @@ export default function CaseStudy() {
                 <span className="cs-ba-corner-tag after">After</span>
                 <img
                   src={project.beforeAfter.after.image}
-                  alt="After"
+                  alt={`${project.title} — ${project.beforeAfter.after.name} (After)`}
                   loading="lazy"
                   width={500}
                   height={360}

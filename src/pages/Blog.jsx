@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
+import { SITE_URL } from '../config/site'
 
 const page = {
   initial: { opacity: 0, y: 16 },
@@ -48,41 +49,82 @@ function fmtDate(iso) {
   })
 }
 
+const postsCache = new Map()
+
 export default function Blog() {
   const [cat, setCat]         = useState('all')
   const [posts, setPosts]     = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError]     = useState(null)
 
+  const blogJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Insights & Resources | VorldX Adgorithm Lab',
+    description: 'Explore practical insights, ideas, and guides on technology, creativity, branding, and digital growth from VorldX Adgorithm Lab.',
+    url: `${SITE_URL}/blog`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'VorldX Adgorithm Lab',
+      url: SITE_URL,
+    },
+  }
+
   useEffect(() => {
+    if (postsCache.has(cat)) {
+      setPosts(postsCache.get(cat))
+      setLoading(false)
+      setError(null)
+      return
+    }
+
     const { tags } = CATS.find(c => c.key === cat)
     setLoading(true)
     setError(null)
     setPosts([])
 
+    const controller = new AbortController()
+
     Promise.all(
       tags.map(tag =>
-        fetch(`https://dev.to/api/articles?tag=${tag}&per_page=8&top=1`)
-          .then(r => r.ok ? r.json() : [])
-          .catch(() => [])
-      )
-    ).then(results => {
-      const seen = new Set()
-      const unique = results
-        .flat()
-        .filter(a => {
-          if (!a.title || !a.url || seen.has(a.id)) return false
-          seen.add(a.id)
-          return true
+        fetch(`https://dev.to/api/articles?tag=${tag}&per_page=8&top=1`, {
+          signal: controller.signal,
         })
-      /* Sort highest match first */
-      unique.sort((a, b) => matchScore(b) - matchScore(a))
-      setPosts(unique.slice(0, 9))
-      setLoading(false)
-    }).catch(() => {
-      setError('Could not fetch articles. Check your connection and try again.')
-      setLoading(false)
-    })
+          .then(r => (r.ok ? r.json() : []))
+          .catch(err => {
+            if (err.name === 'AbortError') throw err
+            return []
+          })
+      )
+    )
+      .then(results => {
+        if (controller.signal.aborted) return
+        const seen = new Set()
+        const unique = results
+          .flat()
+          .filter(a => {
+            if (!a.title || !a.url || seen.has(a.id)) return false
+            seen.add(a.id)
+            return true
+          })
+        /* Sort highest match first */
+        unique.sort((a, b) => matchScore(b) - matchScore(a))
+        const finalPosts = unique.slice(0, 9)
+        postsCache.set(cat, finalPosts)
+        setPosts(finalPosts)
+        setLoading(false)
+      })
+      .catch(err => {
+        if (err.name === 'AbortError' || controller.signal.aborted) {
+          return
+        }
+        setError('Could not fetch articles. Check your connection and try again.')
+        setLoading(false)
+      })
+
+    return () => {
+      controller.abort()
+    }
   }, [cat])
 
   const featured = posts[0]
@@ -91,14 +133,15 @@ export default function Blog() {
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Blog | AI, Marketing & Brand Growth Insights | Vorldx"
-        description="Insights on AI, creativity, brand building and growth marketing from the Vorldx Adgorithm Lab team. Stay ahead of the digital curve."
+        title="Insights & Resources | VorldX Adgorithm Lab"
+        description="Explore practical insights, ideas, and guides on technology, creativity, branding, and digital growth from VorldX Adgorithm Lab."
         path="/blog"
+        jsonLd={blogJsonLd}
       />
       <section className="page-head">
         <div className="container">
-          <h1>The Blog</h1>
-          <p>Insights on AI, creativity, brand building and growth marketing.</p>
+          <h1>Ideas, Insights & Digital Growth</h1>
+          <p>Explore ideas, practical guides, and perspectives on technology, branding, content, and digital growth.</p>
         </div>
       </section>
 

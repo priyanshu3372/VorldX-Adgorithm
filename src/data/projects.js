@@ -592,7 +592,7 @@ export const PROJECTS = [
       number: '05',
       desc: 'Cutting-edge digital presence powered by React, Framer Motion, Lenis smooth scrolling and dark/light adaptive aesthetics.',
       mockupImage: '/projects/covers/adgorithm-brand.jpg',
-      liveUrl: 'https://vorldx.com',
+      liveUrl: 'https://vorldxadgorithm.com',
     },
     creativeDeliverables: {
       title: 'Creative Deliverables',

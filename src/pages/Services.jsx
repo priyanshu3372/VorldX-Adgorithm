@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom'
 import { useModal } from '../context/ModalContext'
 import { SERVICES_LIST } from '../data/cards'
 import SEO from '../components/SEO'
-import why1Img from '../assets/why1.png'
-import why2Img from '../assets/why2.png'
-import why3Img from '../assets/why3.png'
-import why4Img from '../assets/why4.png'
+import { SITE_URL } from '../config/site'
+import why1Img from '../assets/why1.webp'
+import why2Img from '../assets/why2.webp'
+import why3Img from '../assets/why3.webp'
+import why4Img from '../assets/why4.webp'
 
 const page = {
   initial: { opacity: 0, y: 16 },
@@ -34,22 +35,22 @@ export default function Services() {
       position: i + 1,
       name: svc.title,
       description: svc.items?.[0] || '',
-      url: `https://vorldx.com/services`,
+      url: `${SITE_URL}/services`,
     })),
   }
 
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Our Services | Content Creation, AI Automation & Growth Marketing | Vorldx"
-        description="Explore Vorldx services: Content Creation, AI Automation, Branding, Growth Marketing, Market Research and Web & App Design. Proven workflows built for real results."
+        title="Digital Solutions & Services | VorldX Adgorithm Lab"
+        description="Adgorithm delivers digital solutions through strategic branding, intelligent automation, engaging content, market research, and performance-focused marketing."
         path="/services"
         jsonLd={servicesJsonLd}
       />
       <section className="page-head">
         <div className="container">
-          <h1>Our Services</h1>
-          <p>Click any service card to see our full workflow — built for real results.</p>
+          <h1>Our Digital Services</h1>
+          <p>Explore our services and discover how we help businesses grow.</p>
         </div>
       </section>
 
@@ -58,8 +59,8 @@ export default function Services() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">What We Offer</span>
-            <h2>Pick a service to <span className="gradient-text">explore the process</span></h2>
-            <p>Each service comes with a clear, proven workflow — no guesswork, just results.</p>
+            <h2>Pick a Service to <span className="gradient-text">Explore the Process</span></h2>
+            <p>Every service follows a clear workflow, designed to meet your business needs and deliver practical results.</p>
           </div>
           <div className="cards service-cards">
             {SERVICES_LIST.map((svc, i) => (
@@ -78,8 +79,8 @@ export default function Services() {
               >
                 {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
                   <div style={{ width: '80px', height: '80px', marginBottom: '16px', position: 'relative' }}>
-                    <img src={svc.icon} alt="" className="theme-icon-light" width={80} height={80} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
-                    <img src={svc.iconDark || svc.icon} alt="" className="theme-icon-dark" width={80} height={80} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                    <img src={svc.icon} alt={`${svc.title} icon`} className="theme-icon-light" width={80} height={80} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                    <img src={svc.iconDark || svc.icon} alt={`${svc.title} icon`} className="theme-icon-dark" width={80} height={80} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
                   </div>
                 ) : (
                   <div className="ic" style={{ background: svc.gradient }}>{svc.icon}</div>
@@ -116,7 +117,7 @@ export default function Services() {
                 whileHover={{ y: -8 }}
               >
                 <div style={{ width: '48px', height: '48px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: `drop-shadow(0 8px 16px ${color}35)`, marginBottom: '20px' }}>
-                  <img src={icon} alt={title} width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
+                  <img src={icon} alt={title} width={48} height={48} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', aspectRatio: '1/1', imageRendering: 'auto', backfaceVisibility: 'hidden' }} />
                 </div>
                 <h3>{title}</h3>
                 <p style={{ color: 'var(--text-soft)', fontSize: '.9rem' }}>{desc}</p>

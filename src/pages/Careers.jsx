@@ -22,14 +22,14 @@ export default function Careers() {
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Careers | Join Vorldx Adgorithm Lab — Remote AI & Creative Jobs"
-        description="Join the Vorldx Adgorithm Lab team. Work remotely on AI-powered marketing projects. We're always on the lookout for exceptional talent."
+        title="Careers & Opportunities | VorldX Adgorithm Lab"
+        description="Explore career opportunities and agency culture at VorldX Adgorithm Lab. Join our remote team working in creative design, marketing, and AI automation."
         path="/careers"
       />
       <section className="page-head">
         <div className="container">
-          <h1>Join Our Team</h1>
-          <p>Work with a crew that's passionate about creativity, AI and real impact.</p>
+          <h1>Careers at VorldX Adgorithm Lab</h1>
+          <p>Work with a distributed team passionate about creative design, AI technology, and measurable digital growth. Explore our culture, perks, and future opportunities.</p>
         </div>
       </section>
 
@@ -38,7 +38,7 @@ export default function Careers() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">The Perks</span>
-            <h2>Why work at Vorldx?</h2>
+            <h2>Why Build Your Career at VorldX?</h2>
             <p>Click a perk card to learn more.</p>
           </div>
           <div className="perks">
@@ -60,7 +60,7 @@ export default function Careers() {
                 style={{ cursor: 'pointer' }}
               >
                 <div className="ic" style={{ fontSize: '1.8rem', width: 'auto', height: 'auto', background: 'none' }}>{icon}</div>
-                <h4 style={{ fontWeight: 700, marginBottom: 6 }}>{title}</h4>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 6 }}>{title}</h3>
                 <p>{desc}</p>
               </motion.div>
             ))}
@@ -71,7 +71,7 @@ export default function Careers() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="cta-strip">
-            <h2>No open roles right now</h2>
+            <h2>Future Opportunities</h2>
             <p>We're always on the lookout for exceptional talent. Send us your story and we'll reach out when something opens up.</p>
             <Link to="/contact" className="btn">Get In Touch</Link>
           </div>

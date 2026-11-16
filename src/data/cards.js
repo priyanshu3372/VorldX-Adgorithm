@@ -11,7 +11,7 @@ export const SERVICES = {
     title: 'Content Creation',
     tagline: 'From Idea to Viral in 5 Steps',
     description:
-      'We craft scroll-stopping content that builds your brand identity and drives real, measurable engagement across every platform — from Reels to YouTube to LinkedIn.',
+      'Our content creation services deliver scroll-stopping content that builds your brand identity and drives real, measurable engagement across every platform — from Reels to YouTube to LinkedIn.',
     workflow: ['Idea', 'Script', 'Create', 'Edit', 'Publish'],
     workflowDetails: [
       { icon: '💡', label: 'Idea', desc: 'We research your niche, analyze competitor content, and identify trending topics to generate concepts with proven viral potential. Every idea is filtered through engagement data — so we only create what your audience actually wants to see.' },
@@ -35,7 +35,7 @@ export const SERVICES = {
     title: 'AI Automation',
     tagline: 'Let AI Work While You Sleep',
     description:
-      'We build intelligent systems that handle repetitive tasks, respond to customers, and optimize your entire operation — giving your team back 20+ hours every week.',
+      'Our AI automation services build intelligent systems that handle repetitive tasks, respond to customers, and optimize your entire operation — giving your team back 20+ hours every week.',
     workflow: ['Audit', 'Design', 'Build', 'Integrate', 'Optimize'],
     workflowDetails: [
       { icon: '🔍', label: 'Audit', desc: 'We map every repetitive process in your business — from customer support and lead follow-up to data entry and reporting — identifying exactly where AI can reclaim the most time and money.' },
@@ -59,7 +59,7 @@ export const SERVICES = {
     title: 'Branding',
     tagline: 'A Brand That Tells Your Story',
     description:
-      'We design visual identities that capture your essence, communicate your values, and make you instantly recognizable — from the very first impression to the lasting relationship.',
+      'Our branding services design distinctive visual identities that capture your essence, communicate your values, and make you instantly recognizable — from first impression to lasting relationship.',
     workflow: ['Research', 'Concept', 'Design', 'Guidelines', 'Launch'],
     workflowDetails: [
       { icon: '🔬', label: 'Research', desc: 'Deep discovery phase: we study your industry, competitors, target audience psychology, and cultural context — identifying the exact whitespace your brand can own uniquely and authentically.' },
@@ -83,7 +83,7 @@ export const SERVICES = {
     title: 'Growth Marketing',
     tagline: 'From Zero to Scale',
     description:
-      'We deploy performance-marketing strategies across paid and organic channels to generate qualified leads, grow your audience, and consistently maximize ROI.',
+      'Our growth marketing services deploy performance-driven strategies across paid and organic channels to generate qualified leads, grow your audience, and consistently maximize ROI.',
     workflow: ['Audience', 'Strategy', 'Launch', 'Optimize', 'Scale'],
     workflowDetails: [
       { icon: '🎯', label: 'Audience', desc: 'We build detailed audience personas using real data — demographics, psychographics, platform behavior, and purchase triggers — so every campaign speaks directly to the exact person most likely to convert.' },
@@ -107,7 +107,7 @@ export const SERVICES = {
     title: 'Market Research',
     tagline: 'Know Your Market Before You Move',
     description:
-      'We dig into your audience, competitors, and category so every campaign, brand decision, and dollar spent is backed by real data — not guesswork.',
+      'Our market research services analyze your audience, competitors, and industry so every campaign, brand decision, and dollar spent is backed by real data — not guesswork.',
     workflow: ['Scope', 'Collect', 'Analyze', 'Insights', 'Report'],
     workflowDetails: [
       { icon: '🎯', label: 'Scope', desc: 'We define exactly what we need to learn — target audience, competitor set, category trends — so research stays focused on questions that drive decisions, not vanity data.' },
@@ -131,7 +131,7 @@ export const SERVICES = {
     title: 'Web & App Design',
     tagline: 'Built to Convert, Not Just Look Good',
     description:
-      'We design and build fast, responsive websites and landing pages with clean UX and conversion-focused layouts — so visitors actually become customers.',
+      'Our web and app design services deliver fast, responsive websites and digital experiences with clean UX and conversion-focused layouts — so visitors actually become customers.',
     workflow: ['Wireframe', 'Design', 'Prototype', 'Develop', 'Launch'],
     workflowDetails: [
       { icon: '📐', label: 'Wireframe', desc: 'We map the user journey and page structure first — information hierarchy, key actions, and layout flow — so the design always serves a clear conversion goal.' },

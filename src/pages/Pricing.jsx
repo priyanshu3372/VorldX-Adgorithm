@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { SITE_URL } from '../config/site'
 import PlanIcon from '../components/PlanIcon'
 
 const WHY = {
@@ -337,10 +338,10 @@ const PLANS = [
 ]
 
 const FAQS = [
-  { q: 'Kya plans customize ho sakte hain?', a: 'Haan — agar koi plan perfectly fit nahi karta to hum custom proposal banate hain. Contact karo aur batao kya chahiye.' },
-  { q: 'Ad spend plan price mein included hai?', a: 'Nahi. Ad spend (Google/Meta budget) alag hota hai — plan mein sirf management fee included hai.' },
-  { q: 'Minimum contract kitna hai?', a: '3 months. Uske baad month-to-month continue kar sakte ho ya upgrade kar sakte ho.' },
-  { q: 'Kya ek se zyada services ek saath le sakte hain?', a: 'Bilkul. Scale plan mein sab kuch included hai. Ya alag add-ons bhi available hain.' },
+  { q: 'Can I customise the plans?', a: 'Yes. If none of our plans is the right fit, we can create a custom proposal. Contact us and tell us what you need.' },
+  { q: 'Is the advertising spend included in the plan price?', a: 'No. Your Google Ads or Meta Ads budget is separate. The plan price includes only the advertising management fee.' },
+  { q: 'What is the minimum contract period?', a: 'The minimum contract period is 3 months. After that, you can continue on a month-to-month basis or upgrade your plan.' },
+  { q: 'Can I choose multiple services at the same time?', a: 'Yes. The Scale plan includes all services. Alternatively, you can choose separate add-ons.' },
 ]
 
 export default function Pricing() {
@@ -349,16 +350,16 @@ export default function Pricing() {
   const pricingJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'PriceSpecification',
-    name: 'Vorldx Adgorithm Lab Pricing',
+    name: 'VorldX Adgorithm Lab Pricing',
     description: 'Monthly retainer pricing plans for AI-powered content creation and marketing.',
-    url: 'https://vorldx.com/pricing',
+    url: `${SITE_URL}/pricing`,
   }
 
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Pricing | Monthly Plans Starting ₹15,000 | Vorldx Adgorithm Lab"
-        description="Choose from 5 monthly marketing plans — Starter at ₹15,000 to Scale at ₹35,000. Website, content creation, AI automation, marketing and analytics."
+        title="Pricing & Plans | VorldX Adgorithm Lab"
+        description="Explore flexible pricing plans from VorldX Adgorithm Lab. Find the right package for your business goals, requirements, and budget."
         path="/pricing"
         jsonLd={pricingJsonLd}
       />

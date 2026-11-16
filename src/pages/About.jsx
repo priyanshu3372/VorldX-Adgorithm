@@ -2,9 +2,10 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useModal } from '../context/ModalContext'
 import SEO, { ORG_SCHEMA } from '../components/SEO'
-import missionImg from '../assets/mission.png'
-import visionImg from '../assets/vision.png'
-import valuesImg from '../assets/values.png'
+import { SITE_URL } from '../config/site'
+import missionImg from '../assets/mission.webp'
+import visionImg from '../assets/vision.webp'
+import valuesImg from '../assets/values.webp'
 
 const page = {
   initial: { opacity: 0, y: 16 },
@@ -143,17 +144,17 @@ export default function About() {
   const aboutJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: 'About Vorldx Adgorithm Lab',
-    description: 'Learn about Vorldx Adgorithm Lab — a next-generation content creation and AI automation company.',
-    url: 'https://vorldx.com/about',
+    name: 'About VorldX Adgorithm Lab',
+    description: 'Learn about VorldX Adgorithm Lab — a next-generation content creation and AI automation company.',
+    url: `${SITE_URL}/about`,
     mainEntity: ORG_SCHEMA,
   }
 
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="About Us | Vorldx Adgorithm Lab — AI Marketing Agency"
-        description="Learn about Vorldx Adgorithm Lab — a next-generation content creation and AI automation company helping brands grow with creative storytelling, intelligent automation and performance marketing."
+        title="About VorldX Adgorithm Lab | Digital Solutions & Innovation"
+        description="Learn about VorldX Adgorithm Lab, our mission, values, and team delivering AI automation and digital solutions for growing businesses."
         path="/about"
         jsonLd={aboutJsonLd}
       />
@@ -174,10 +175,10 @@ export default function About() {
                 creators and problem solvers.
               </h1>
               <p style={{ color: 'var(--text-soft)', marginTop: 16 }}>
-                Vorldx Adgorithm Lab is a next-generation content creation and AI automation company. We help brands grow with creative storytelling, smart automation and performance marketing.
+                VorldX Adgorithm Lab is a digital solutions company working across content creation, AI automation, branding, growth marketing, market research, and web & app design. We help businesses build their brands, connect with the right audience and grow their digital presence.
               </p>
               <p style={{ color: 'var(--text-soft)', marginTop: 14 }}>
-                Our mission is to make world-class creativity and AI accessible to every brand — big or small — so they can stand out and scale faster.
+                Our approach is simple: understand the business, identify what it needs and deliver work that serves a clear purpose. We bring creative thinking and technical expertise together in every project.
               </p>
               <Link to="/contact" className="btn btn-primary" style={{ marginTop: 24 }}>Work With Us</Link>
             </motion.div>
@@ -188,8 +189,8 @@ export default function About() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="about-logo-frame"
             >
-              <img src="/logo.png" alt="Vorldx Adgorithm Lab logo" width={260} height={260} style={{ objectFit: 'contain' }} className="theme-logo-light" />
-              <img src="/logo-white.png" alt="Vorldx Adgorithm Lab logo" width={260} height={260} style={{ objectFit: 'contain' }} className="theme-logo-dark" />
+              <img src="/logo.png" alt="VorldX Adgorithm Lab logo" width={260} height={260} style={{ objectFit: 'contain' }} className="theme-logo-light" />
+              <img src="/logo-white.png" alt="VorldX Adgorithm Lab logo" width={260} height={260} style={{ objectFit: 'contain' }} className="theme-logo-dark" />
             </motion.div>
           </div>
         </div>
@@ -242,7 +243,7 @@ export default function About() {
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
                 <div className="afd-section-head">
-                  <img className="afd-icon" src={icon} alt="" aria-hidden="true" />
+                  <img className="afd-icon" src={icon} alt="" aria-hidden="true" width={24} height={24} loading="lazy" />
                   <h4 style={{ color }}>{label}</h4>
                 </div>
                 <ul className="afd-list">
@@ -278,7 +279,7 @@ export default function About() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6 }}
             >
-              <img src="/sir.jpeg" alt="Prakash Chandra — Founder & CEO, Adgorithm" className="founder-photo" />
+              <img src="/sir.jpeg" alt="Prakash Chandra — Founder & CEO, Adgorithm" className="founder-photo" loading="lazy" width={400} height={400} />
             </motion.div>
             <motion.div
               className="founder-content"
@@ -292,7 +293,7 @@ export default function About() {
               <p>In today's AI-driven world, businesses need more than just tools; they need the right strategy, creativity, and innovation to stay ahead. We combine AI, automation, data, and design to build intelligent solutions that drive measurable growth.</p>
               <p>We are not just a service provider; we are your long-term growth partner. Every project we take on is a step towards building smarter businesses and a better future.</p>
               <p className="founder-cta-line">Let's build the future together.</p>
-              <img src="/sign.png" alt="Prakash Chandra signature" className="founder-signature" />
+              <img src="/sign.png" alt="Prakash Chandra signature" className="founder-signature" loading="lazy" width={180} height={60} />
               <div className="founder-name">Prakash Chandra</div>
             </motion.div>
           </div>
@@ -342,7 +343,7 @@ export default function About() {
               >
                 <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '22px' }}>
                   <div className="mvv-icon-badge" style={{ '--accent-glow': `${item.color}30` }}>
-                    <img src={item.icon} alt={item.title} className="mvv-icon-img" />
+                    <img src={item.icon} alt={item.title} className="mvv-icon-img" loading="lazy" width={64} height={64} />
                   </div>
                 </div>
                 <h3>{item.title}</h3>

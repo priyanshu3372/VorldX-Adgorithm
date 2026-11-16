@@ -82,17 +82,21 @@ export default function Navbar() {
             className="logo theme-logo-light"
             src="/logo.png"
             alt="VorldX Adgorithm Lab"
+            width={130}
+            height={40}
           />
           <img
             className="logo theme-logo-dark"
             src="/logo-white.png"
             alt="VorldX Adgorithm Lab"
+            width={130}
+            height={40}
           />
           <div className="nav-mascot-scale" aria-hidden="true">
             <div className="nav-mascot-float">
               <span className="nav-mascot-glow" />
               <div className="nav-mascot-crop">
-                <img className="nav-mascot" src="/a_boy.png" alt="" />
+                <img className="nav-mascot" src="/a_boy.png" alt="" width={60} height={60} />
               </div>
             </div>
           </div>
@@ -197,6 +201,8 @@ export default function Navbar() {
             className={`nav-robot${robotSettle ? ' nav-robot-settle' : ''}`}
             src="/robot-mascot.png"
             alt=""
+            width={60}
+            height={60}
           />
         </div>
       </motion.div>

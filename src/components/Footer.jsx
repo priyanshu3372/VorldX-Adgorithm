@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link to="/" className="brand footer-brand">
-              <img className="logo" src="/logo-white.png" alt="VorldX Adgorithm Lab" style={{ height: '90px', width: 'auto', maxWidth: 'none' }} />
+              <img className="logo" src="/logo-white.png" alt="VorldX Adgorithm Lab" width={180} height={90} loading="lazy" style={{ height: '90px', width: 'auto', maxWidth: 'none' }} />
             </Link>
             <p className="about">We combine creativity and AI to help brands grow faster and smarter in the digital world.</p>
             <div className="socials">
@@ -31,6 +31,7 @@ export default function Footer() {
             <h5>Company</h5>
             <Link to="/about">About Us</Link>
             <Link to="/work">Work</Link>
+            <Link to="/pricing">Pricing</Link>
             <Link to="/careers">Careers</Link>
             <Link to="/blog">Blog</Link>
             <Link to="/contact">Contact</Link>
@@ -41,6 +42,8 @@ export default function Footer() {
             <Link to="/services">AI Automation</Link>
             <Link to="/services">Branding</Link>
             <Link to="/services">Growth Marketing</Link>
+            <Link to="/services">Market Research</Link>
+            <Link to="/services">Web & App Design</Link>
           </div>
           <div className="news">
             <h5>Newsletter</h5>

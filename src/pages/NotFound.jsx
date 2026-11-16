@@ -11,7 +11,11 @@ const page = {
 export default function NotFound() {
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
-      <SEO title="Page Not Found | Vorldx Adgorithm Lab" path="/404" />
+      <SEO
+        title="Page Not Found | VorldX Adgorithm Lab"
+        description="The page you are looking for does not exist on VorldX Adgorithm Lab. Return to our homepage to explore our digital services and solutions."
+        noindex={true}
+      />
       <section className="section" style={{ textAlign: 'center' }}>
         <div className="container">
           <span className="eyebrow">404</span>

@@ -8,6 +8,7 @@ import HeroAnimation from '../components/HeroAnimation'
 import VantaBg from '../components/VantaBg'
 import { useTilt } from '../hooks/useTilt'
 import SEO, { ORG_SCHEMA, WEBSITE_SCHEMA } from '../components/SEO'
+import { SITE_URL } from '../config/site'
 
 const page = {
   initial: { opacity: 0 },
@@ -32,15 +33,15 @@ const STATS = [
 ]
 
 const PROCESS = [
-  { n: 'A', title: 'Assets',    color: '#6366f1', desc: 'We audit your business, market and competitors.' },
-  { n: 'D', title: 'Design',    color: '#06b6d4', desc: 'We create a data-driven strategy and AI roadmap.' },
-  { n: 'G', title: 'Generate',  color: '#a855f7', desc: 'We build content, websites, AI tools and campaigns.' },
-  { n: 'O', title: 'Optimize',  color: '#3b82f6', desc: 'We refine and optimize for better performance.' },
-  { n: 'R', title: 'Reach',     color: '#f59e0b', desc: 'We launch multi-channel campaigns to reach your audience.' },
-  { n: 'I', title: 'Innovate',  color: '#ec4899', desc: 'We implement AI, automation and smart solutions.' },
-  { n: 'T', title: 'Track',     color: '#10b981', desc: 'We track KPIs and measure what matters.' },
-  { n: 'H', title: 'Hypergrow', color: '#ef4444', desc: 'We scale your growth with advanced strategies.' },
-  { n: 'M', title: 'Multiply',  color: '#14b8a6', desc: 'We multiply results through continuous optimization.' },
+  { n: 'A', title: 'Assets',    color: '#6366f1', desc: 'We research your market, audience and competitors to uncover growth opportunities.' },
+  { n: 'D', title: 'Design',    color: '#06b6d4', desc: 'We create brand identities and user-focused digital experiences.' },
+  { n: 'G', title: 'Generate',  color: '#a855f7', desc: 'We create engaging content, websites and marketing campaigns.' },
+  { n: 'O', title: 'Optimize',  color: '#3b82f6', desc: 'We improve SEO, website performance and digital campaign results.' },
+  { n: 'R', title: 'Reach',     color: '#f59e0b', desc: 'We plan multi-channel marketing campaigns to connect with your audience.' },
+  { n: 'I', title: 'Innovate',  color: '#ec4899', desc: 'We build AI automation, smart chatbots and efficient business workflows.' },
+  { n: 'T', title: 'Track',     color: '#10b981', desc: 'We monitor marketing KPIs and measure campaign performance.' },
+  { n: 'H', title: 'Hypergrow', color: '#ef4444', desc: 'We drive brand growth through lead generation and performance marketing.' },
+  { n: 'M', title: 'Multiply',  color: '#14b8a6', desc: 'We improve conversions through testing, insights and continuous optimization.' },
 ]
 
 const BRANDS = ['Google', 'Microsoft', 'Airbnb', 'HubSpot', 'Slack', 'Notion', 'Figma', 'Stripe']
@@ -188,7 +189,11 @@ function TiltBentoCard({ svc, i, openModal }) {
   )
 }
 
-const HERO_WORDS = ['Where', 'Creativity', 'Meets']
+const HERO_LINES = [
+  { words: ['Adgorithm', '—'], isGradient: false },
+  { words: ['AI', 'Automation', '&'], isGradient: false },
+  { words: ['Digital', 'Solutions'], isGradient: true },
+]
 
 export default function Home() {
   const { openModal } = useModal()
@@ -209,7 +214,7 @@ export default function Home() {
       '@type': 'ProfessionalService',
       name: 'Vorldx Adgorithm Lab',
       description: 'AI-powered content creation, automation and performance marketing agency.',
-      url: 'https://vorldx.com',
+      url: SITE_URL,
       priceRange: '$$',
       areaServed: 'Worldwide',
     },
@@ -218,8 +223,8 @@ export default function Home() {
   return (
     <motion.div variants={page} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Vorldx Adgorithm Lab — Where Creativity Meets Intelligence"
-        description="Vorldx Adgorithm Lab is a next-gen AI marketing agency. We blend creativity, technology and AI to build content, automate processes and grow brands in the digital world."
+        title="VorldX Adgorithm Lab | AI Automation & Digital Solutions"
+        description="Explore VorldX Adgorithm Lab for AI automation, content creation, branding, growth marketing, market research, and web & app design."
         path="/"
         jsonLd={homeJsonLd}
       />
@@ -236,29 +241,29 @@ export default function Home() {
 
             <motion.div className="hero-content" variants={stagger} initial="initial" animate="animate" style={{ y: heroY }}>
               <h1 className="hero-split-h1">
-                {HERO_WORDS.map((word, i) => (
-                  <motion.span
-                    key={word}
-                    className="hero-word"
-                    initial={{ opacity: 0, y: 48, rotateX: -40 }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                    transition={{ duration: 0.65, delay: i * 0.13, ease: [0.2, 0.8, 0.3, 1] }}
-                  >
-                    {word}
-                  </motion.span>
+                {HERO_LINES.map((line, lineIdx) => (
+                  <React.Fragment key={lineIdx}>
+                    {line.words.map((word, wordIdx) => {
+                      const totalIdx =
+                        HERO_LINES.slice(0, lineIdx).reduce((acc, l) => acc + l.words.length, 0) + wordIdx
+                      return (
+                        <motion.span
+                          key={word}
+                          className={`hero-word${line.isGradient ? ' gradient-text' : ''}`}
+                          initial={{ opacity: 0, y: 48, rotateX: -40 }}
+                          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                          transition={{ duration: 0.65, delay: totalIdx * 0.11, ease: [0.2, 0.8, 0.3, 1] }}
+                        >
+                          {word}
+                        </motion.span>
+                      )
+                    })}
+                    {lineIdx < HERO_LINES.length - 1 && <br />}
+                  </React.Fragment>
                 ))}
-                <br />
-                <motion.span
-                  className="hero-word gradient-text"
-                  initial={{ opacity: 0, y: 48, rotateX: -40 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  transition={{ duration: 0.65, delay: HERO_WORDS.length * 0.13, ease: [0.2, 0.8, 0.3, 1] }}
-                >
-                  Intelligence
-                </motion.span>
               </h1>
               <motion.p className="lead" variants={fadeUp}>
-                We blend creativity, technology and AI to build content, automate processes and grow brands in the digital world.
+                We combine creativity, AI and technology to deliver digital solutions that help brands grow, simplify processes and achieve real business results.
               </motion.p>
               <motion.div className="hero-actions" variants={fadeUp}>
                 <Link to="/contact" className="btn btn-primary magnetic">

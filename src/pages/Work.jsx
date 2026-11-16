@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
+import { SITE_URL } from '../config/site'
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects'
 
 const pageVariants = {
@@ -20,9 +21,9 @@ export default function Work() {
   const workJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Selected Projects & Case Studies — Vorldx Adgorithm Lab',
+    name: 'Selected Projects & Case Studies — VorldX Adgorithm Lab',
     description: 'Explore our selected branding, digital design, AI solutions and content marketing case studies.',
-    url: 'https://vorldx.com/work',
+    url: `${SITE_URL}/work`,
   }
 
   return (
@@ -34,8 +35,8 @@ export default function Work() {
       className="work-page"
     >
       <SEO
-        title="Our Work | Selected Projects & Case Studies | Vorldx Adgorithm Lab"
-        description="Ideas that build real businesses. Explore how we help businesses grow with creativity, technology and AI."
+        title="Digital Projects & Case Studies | VorldX Adgorithm Lab"
+        description="Explore Adgorithm's portfolio of branding, web design, content creation, marketing, and AI projects built to solve real business challenges."
         path="/work"
         jsonLd={workJsonLd}
       />
@@ -47,11 +48,11 @@ export default function Work() {
           </div>
 
           <h1 className="work-main-heading">
-            Ideas that build <span className="work-heading-highlight">real businesses.</span>
+            Ideas That Drive <span className="work-heading-highlight">Real Business Growth</span>
           </h1>
 
           <p className="work-subtext">
-            From brand strategy to digital experiences, explore how we help businesses grow with creativity, technology and AI.
+            Explore our portfolio of branding, web design, content creation, marketing, and AI solutions. Each project reflects our approach to solving business challenges through practical digital experiences.
           </p>
 
           {/* Filter pills */}
