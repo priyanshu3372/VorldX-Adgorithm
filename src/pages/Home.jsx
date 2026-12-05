@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useModal } from '../context/ModalContext'
@@ -75,26 +75,8 @@ function TiltBentoCard({ svc, i, openModal }) {
         overflow: 'hidden'
       }}
     >
-      {/* Top right faint number */}
-      <div style={{
-        position: 'absolute',
-        top: '20px',
-        right: '20px',
-        fontSize: '52px',
-        fontWeight: '800',
-        color: 'var(--text-soft)',
-        opacity: 0.15,
-        zIndex: 0,
-        lineHeight: 1.15,
-        letterSpacing: '-2px',
-        pointerEvents: 'none',
-        userSelect: 'none'
-      }}>
-        0{i + 1}
-      </div>
-
       {/* Large centered 3D Icon with enhanced glow and expanded coverage */}
-      <div style={{ 
+      <div className="bento-card-visual" style={{
         position: 'relative', 
         zIndex: 1, 
         display: 'flex', 
@@ -117,7 +99,7 @@ function TiltBentoCard({ svc, i, openModal }) {
         }} />
 
         {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
-          <div style={{ width: '230px', height: '230px', maxWidth: '100%', position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="bento-card-image" style={{ width: '230px', height: '230px', maxWidth: '100%', position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <img 
               src={svc.icon} 
               alt={svc.title} 
@@ -161,12 +143,12 @@ function TiltBentoCard({ svc, i, openModal }) {
       </div>
 
       {/* Content */}
-      <div style={{ position: 'relative', zIndex: 1 }}>
+      <div className="bento-card-content" style={{ position: 'relative', zIndex: 1 }}>
         <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text)', marginBottom: '8px' }}>{svc.title}</h3>
         <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', marginBottom: '24px', lineHeight: '1.4' }}>{svc.tagline}</p>
         
         {/* Pills / Chips */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+        <div className="bento-card-deliverables" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
           {svc.deliverables?.slice(0, 3).map((item, idx) => (
             <span key={idx} style={{ 
               padding: '6px 14px', 
@@ -200,11 +182,6 @@ export default function Home() {
   const { scrollY } = useScroll()
   const heroY    = useTransform(scrollY, [0, 400], [0, -60])
   const heroArtY = useTransform(scrollY, [0, 400], [0, 35])
-
-  /* Horizontal scroll section */
-  const hScrollRef = useRef(null)
-  const { scrollYProgress: hProgress } = useScroll({ target: hScrollRef, offset: ['start start', 'end end'] })
-  const hX = useTransform(hProgress, [0, 1], ['0px', `${-(SERVICES_LIST.length - 1.8) * 364}px`])
 
   const homeJsonLd = [
     ORG_SCHEMA,
@@ -339,158 +316,6 @@ export default function Home() {
             {SERVICES_LIST.map((svc, i) => (
               <TiltBentoCard key={svc.id} svc={svc} i={i} openModal={openModal} />
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── HORIZONTAL SCROLL — Services Showcase ── */}
-      <section ref={hScrollRef} className="h-scroll-wrap">
-        <div className="h-scroll-sticky">
-          <div className="h-scroll-head">
-            <span className="eyebrow">Deep Dive</span>
-            <h2>Services that <span className="gradient-text">drive growth</span></h2>
-          </div>
-          <div className="h-scroll-viewport">
-            <motion.div className="h-scroll-track" style={{ x: hX }}>
-              {SERVICES_LIST.map((svc, i) => (
-                <motion.div
-                  key={svc.id}
-                  className="h-card"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ delay: i * 0.07, duration: 0.5 }}
-                  onClick={() => openModal({ ...svc, mode: 'short' })}
-                  style={{
-                    backgroundColor: 'var(--surface)',
-                    borderRadius: '24px',
-                    padding: '32px 24px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    position: 'relative',
-                    boxShadow: '0 12px 40px rgba(0,0,0,0.06)',
-                    border: '1px solid var(--border)',
-                    overflow: 'hidden',
-                    cursor: 'pointer',
-                    minWidth: '320px'
-                  }}
-                >
-                  {/* Top right faint number */}
-                  <div style={{
-                    position: 'absolute',
-                    top: '20px',
-                    right: '20px',
-                    fontSize: '52px',
-                    fontWeight: '800',
-                    color: 'var(--text-soft)',
-                    opacity: 0.15,
-                    zIndex: 0,
-                    lineHeight: 1.15,
-                    letterSpacing: '-2px',
-                    pointerEvents: 'none',
-                    userSelect: 'none'
-                  }}>
-                    0{i + 1}
-                  </div>
-
-                  {/* Large centered 3D Icon with enhanced glow and expanded coverage */}
-                  <div style={{ 
-                    position: 'relative', 
-                    zIndex: 1, 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center', 
-                    marginBottom: '20px', 
-                    marginTop: '6px',
-                    minHeight: '230px'
-                  }}>
-                    {/* Ambient radial glow halo to cover the upper space */}
-                    <div style={{
-                      position: 'absolute',
-                      width: '240px',
-                      height: '240px',
-                      borderRadius: '50%',
-                      background: `radial-gradient(circle, ${svc.color}35 0%, ${svc.color}12 50%, transparent 72%)`,
-                      filter: 'blur(28px)',
-                      pointerEvents: 'none',
-                      zIndex: 0
-                    }} />
-
-                    {typeof svc.icon === 'string' && svc.icon.endsWith('.png') ? (
-                      <div style={{ width: '230px', height: '230px', maxWidth: '100%', position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <img 
-                          src={svc.icon} 
-                          alt={svc.title} 
-                          className="theme-icon-light"
-                          width={230}
-                          height={230}
-                          style={{ 
-                            width: '100%', 
-                            height: '100%', 
-                            maxWidth: '100%', 
-                            objectFit: 'contain', 
-                            aspectRatio: '1/1',
-                            imageRendering: 'auto',
-                            backfaceVisibility: 'hidden',
-                            position: 'relative',
-                            filter: `drop-shadow(0px 14px 28px ${svc.color}45)`
-                          }}
-                        />
-                        <img 
-                          src={svc.iconDark || svc.icon} 
-                          alt={svc.title} 
-                          className="theme-icon-dark"
-                          width={230}
-                          height={230}
-                          style={{ 
-                            width: '100%', 
-                            height: '100%', 
-                            maxWidth: '100%', 
-                            objectFit: 'contain', 
-                            aspectRatio: '1/1',
-                            imageRendering: 'auto',
-                            backfaceVisibility: 'hidden',
-                            position: 'relative',
-                            filter: `drop-shadow(0px 14px 28px ${svc.color}45)`
-                          }}
-                        />
-                      </div>
-                    ) : (
-                      <div className="ic ic-grad" style={{ background: svc.gradient }}>{svc.icon}</div>
-                    )}
-                  </div>
-
-                  {/* Content */}
-                  <div style={{ position: 'relative', zIndex: 1 }}>
-                    <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text)', marginBottom: '8px' }}>{svc.title}</h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', marginBottom: '24px', lineHeight: '1.4' }}>{svc.tagline}</p>
-                    
-                    {/* Pills / Chips */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
-                      {svc.deliverables?.slice(0, 3).map((item, idx) => (
-                        <span key={idx} style={{ 
-                          padding: '6px 14px', 
-                          borderRadius: '20px', 
-                          fontSize: '0.75rem', 
-                          fontWeight: '600',
-                          backgroundColor: svc.color + '15',
-                          color: svc.color 
-                        }}>
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                    
-                    <span style={{ color: svc.color, fontWeight: '700', display: 'inline-flex', alignItems: 'center', fontSize: '0.9rem', cursor: 'pointer' }}>
-                      Explore <span style={{ marginLeft: '4px' }}>→</span>
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-          <div className="h-scroll-progress-wrap">
-            <motion.div className="h-scroll-progress-bar" style={{ scaleX: hProgress }} />
           </div>
         </div>
       </section>

@@ -208,6 +208,42 @@ export default function Work() {
       <section className="vx-closing" aria-labelledby="closing-title">
         <div className="vx-shell vx-closing-inner"><Eyebrow number="05">The next chapter</Eyebrow><h2 id="closing-title">Have a challenge<br />worth solving?</h2><div className="vx-closing-bottom"><p>Let’s build technology that creates meaningful business impact.</p><div><Link to="/contact" className="vx-button vx-button--light">Discuss your project <Arrow diagonal /></Link><Link to="/services" className="vx-closing-secondary">Explore our capabilities <Arrow /></Link></div></div></div>
       </section>
+
+      <section className="vx-faq" aria-labelledby="portfolio-faq-title">
+        <div className="vx-shell">
+          <div className="vx-faq-heading">
+            <p className="vx-project-type">Project planning</p>
+            <h2 id="portfolio-faq-title">Frequently asked questions</h2>
+            <p>Quick answers about planning a project with VorldX Adgorithm.</p>
+          </div>
+          <div className="vx-faq-list">
+            <details>
+              <summary>What services can you help with?</summary>
+              <p>We offer branding, content creation, growth marketing, market research, web and app design, and AI automation. The right mix depends on your goals.</p>
+            </details>
+            <details>
+              <summary>Can you work with our existing brand or website?</summary>
+              <p>Yes. We can improve an existing brand, website, or marketing setup, or help build something new.</p>
+            </details>
+            <details>
+              <summary>How much does a project cost?</summary>
+              <p>Pricing depends on the scope, deliverables, and timeline. See our <Link to="/pricing">pricing packages</Link>, or tell us what you need so we can discuss a suitable scope.</p>
+            </details>
+            <details>
+              <summary>How long does a project usually take?</summary>
+              <p>Timelines vary by project scope, feedback cycles, and dependencies. We can outline milestones after discussing your requirements.</p>
+            </details>
+            <details>
+              <summary>Can you automate our existing workflows?</summary>
+              <p>We can review your current tools and processes, then identify which steps are suitable for automation and what integrations are needed.</p>
+            </details>
+            <details>
+              <summary>How do we get started?</summary>
+              <p><Link to="/contact">Contact us</Link> with your goals and priorities. We’ll discuss the project scope and next steps.</p>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
   )
 }

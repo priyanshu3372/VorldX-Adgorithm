@@ -126,8 +126,8 @@ ul { list-style: none; }
   font-style: normal;
 }
 
-.section { padding: 96px 0; }
-.section-head { text-align: center; max-width: 660px; margin: 0 auto 60px; }
+.section { padding: 72px 0; }
+.section-head { text-align: center; max-width: 660px; margin: 0 auto 40px; }
 .section-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
 .section-head p { color: var(--text-soft); margin-top: 14px; font-size: 1.05rem; }
 .eyebrow {
@@ -414,7 +414,7 @@ ul { list-style: none; }
 
 .hero-grid {
   display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
-  padding: 100px 0 70px; position: relative; z-index: 1;
+  padding: 82px 0 56px; position: relative; z-index: 1;
 }
 
 /* Hero badge */
@@ -520,7 +520,7 @@ ul { list-style: none; }
 .fc-body span { font-size: .72rem; color: #8b96b0; }
 
 /* Trusted by — Marquee */
-.trusted { text-align: center; padding: 10px 0 64px; position: relative; z-index: 1; }
+.trusted { text-align: center; padding: 10px 0 48px; position: relative; z-index: 1; }
 .trusted-label { color: #4b5a7a; font-size: .75rem; letter-spacing: 2px; font-weight: 700; margin-bottom: 20px; }
 .marquee {
   overflow: hidden;
@@ -634,12 +634,12 @@ ul { list-style: none; }
 /* =========================================================
    STATS BAND (Home)
    ========================================================= */
-.stats-section { padding: 0 0 90px; }
+.stats-section { padding: 0 0 64px; }
 .stats-band {
   display: flex; align-items: center; justify-content: space-around;
   background: linear-gradient(135deg, #0d1333 0%, #070a14 100%);
   border: 1px solid rgba(99,102,241,.2);
-  border-radius: 24px; padding: 52px 48px;
+  border-radius: 24px; padding: 40px 40px;
   position: relative; overflow: hidden;
 }
 .stats-band::before {
@@ -807,7 +807,7 @@ ul { list-style: none; }
   position: relative;
   background: linear-gradient(135deg, #0f0d2a 0%, #070a14 50%, #051010 100%);
   border: 1px solid rgba(99,102,241,.22);
-  border-radius: 28px; padding: 88px 60px;
+  border-radius: 28px; padding: 68px 48px;
   text-align: center; overflow: hidden;
 }
 .cta-glow {
@@ -1024,7 +1024,7 @@ ul { list-style: none; }
    INNER PAGE BANNER
    ========================================================= */
 .page-head {
-  color: #fff; text-align: center; padding: 116px 0; position: relative; overflow: hidden;
+  color: #fff; text-align: center; padding: 88px 0; position: relative; overflow: hidden;
   min-height: 300px; display: flex; align-items: center;
   background:
     radial-gradient(620px 320px at 13% 50%, rgba(99,58,237,.38), transparent 70%),
@@ -1083,20 +1083,6 @@ ul { list-style: none; }
 .footer .socials a:hover { background: var(--blue); }
 .footer-bottom { text-align: center; border-top: 1px solid #111826; margin-top: 36px; padding-top: 22px; font-size: .82rem; color: #7e89a3; }
 .route-loading { min-height: 45vh; display: grid; place-items: center; color: var(--text-soft); font-size: .95rem; }
-.footer-faq { margin-top: 48px; padding-top: 32px; border-top: 1px solid #1e2640; }
-.footer-faq-heading { margin-bottom: 18px; }
-.footer-faq-heading h2 { margin: 0 0 8px; color: #fff; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
-.footer-faq-heading p { margin: 0; color: #9aa6be; font-size: .9rem; }
-.footer-faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-.footer-faq-list details { border-top: 1px solid #1e2640; }
-.footer-faq-list summary { position: relative; padding: 14px 30px 14px 0; color: #fff; font-size: .86rem; font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; }
-.footer-faq-list summary::-webkit-details-marker { display: none; }
-.footer-faq-list summary::after { content: '+'; position: absolute; right: 2px; top: 13px; color: var(--teal); font-size: 1.25rem; font-weight: 400; }
-.footer-faq-list details[open] summary::after { content: '−'; }
-.footer-faq-list details p { max-width: 58ch; margin: 0 0 14px; color: #9aa6be; font-size: .82rem; line-height: 1.65; }
-.footer-faq-list details p a { display: inline; padding: 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.footer-faq-list summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-@media (max-width: 768px) { .footer-faq-list { grid-template-columns: 1fr; } }
 
 /* =========================================================
    HOVER POP
@@ -1120,6 +1106,9 @@ ul { list-style: none; }
 }
 
 @media (max-width: 960px) {
+  .section { padding: 64px 0; }
+  .section-head { margin-bottom: 32px; }
+  .page-head { padding: 76px 0; min-height: 260px; }
   .cards, .stats-grid, .mvv, .blog-grid, .perks { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(3, 1fr); row-gap: 26px; }
   .hero-grid, .about-hero, .contact-grid, .footer-grid, .featured { grid-template-columns: 1fr; }
@@ -1163,10 +1152,13 @@ ul { list-style: none; }
 }
 
 @media (max-width: 640px) {
+  .section { padding: 52px 0; }
+  .section-head { margin-bottom: 26px; }
+  .page-head { padding: 64px 0; min-height: 230px; }
   .nav-inner { height: 68px; }
   .navbar--compact .nav-inner { height: 56px; }
-  .brand .logo { height: 42px; }
-  .navbar--compact .brand .logo { height: 35px; }
+  .brand .logo { height: 76px; }
+  .navbar--compact .brand .logo { height: 62px; }
   .nav-cta { gap: 8px; }
   .nav-cta .theme-slider {
     width: 48px !important;
@@ -1196,6 +1188,58 @@ ul { list-style: none; }
   .cards, .stats-grid, .mvv, .blog-grid, .perks, .form-row { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr; }
   .bento-large { grid-column: span 1; }
+  .bento-card {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    padding: 16px !important;
+    border-radius: 20px;
+  }
+  .bento-card-visual {
+    grid-column: 1;
+    grid-row: 1;
+    width: 88px;
+    height: 88px;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  .bento-card-visual > div[style*="radial-gradient"] {
+    width: 100px !important;
+    height: 100px !important;
+    filter: blur(16px) !important;
+  }
+  .bento-card-image {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  .bento-card-content {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .bento-card-content h3 {
+    font-size: 1.08rem !important;
+    line-height: 1.25;
+    margin-bottom: 4px !important;
+  }
+  .bento-card-content p {
+    font-size: .82rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 10px !important;
+  }
+  .bento-card-deliverables {
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+  }
+  .bento-card-deliverables span {
+    padding: 4px 8px !important;
+    font-size: .68rem !important;
+    line-height: 1.25;
+  }
+  .bento-card-content > span {
+    font-size: .82rem !important;
+  }
   .process-flow { padding: 26px 14px 18px; gap: 22px 6px; }
   .pflow-node { width: 30%; }
   .pflow-ring-wrap { width: 52px; height: 52px; }
@@ -1224,8 +1268,11 @@ ul { list-style: none; }
 }
 
 @media (max-width: 400px) {
-  .brand .logo { height: 38px; }
-  .navbar--compact .brand .logo { height: 32px; }
+  .bento-card { grid-template-columns: 68px minmax(0, 1fr); column-gap: 12px; padding: 14px !important; }
+  .bento-card-visual, .bento-card-image { width: 68px !important; height: 68px !important; }
+  .bento-card-content h3 { font-size: 1rem !important; }
+  .brand .logo { height: 70px; }
+  .navbar--compact .brand .logo { height: 58px; }
   .nav-cta { gap: 6px; }
   .nav-cta .btn.nav-cta-btn { padding: 6px 9px; font-size: .74rem; }
   .nav-cta .theme-slider {
