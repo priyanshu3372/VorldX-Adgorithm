@@ -21,37 +21,42 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work</loc>
+    <loc>https://vorldxadgorithm.com/portfolio</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work/wovenwarp</loc>
+    <loc>https://vorldxadgorithm.com/portfolio/rug-passport</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work/medcafe</loc>
+    <loc>https://vorldxadgorithm.com/portfolio/wovenwarp</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work/healthcare-education</loc>
+    <loc>https://vorldxadgorithm.com/portfolio/medcafe</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work/prakash-bhojnalay</loc>
+    <loc>https://vorldxadgorithm.com/portfolio/healthcare-education</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work/drs-doc</loc>
+    <loc>https://vorldxadgorithm.com/portfolio/prakash-bhojnalay</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vorldxadgorithm.com/work/adgorithm-internal-brand</loc>
+    <loc>https://vorldxadgorithm.com/portfolio/drs-doc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vorldxadgorithm.com/portfolio/adgorithm-internal-brand</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

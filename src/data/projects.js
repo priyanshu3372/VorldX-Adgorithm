@@ -1,6 +1,60 @@
 export const PROJECTS = [
   {
+    slug: 'rug-passport',
+    layoutType: 'rug-passport',
+    title: 'Rug Passport',
+    category: ['Web & Digital', 'Product Development'],
+    tags: ['DIGITAL PROVENANCE', 'PRODUCT DEVELOPMENT', 'WEB APPLICATION'],
+    shortDesc: 'A digital provenance platform that connects hand-knotted carpets to their identity, story and ownership record.',
+    cover: '/projects/rug-passport/homepage.png',
+    heroImage: '/projects/rug-passport/homepage.png',
+    visualAlt: 'Rug Passport homepage screenshot with the living ledger headline, navigation and carpet heritage imagery.',
+    tagline: 'Every carpet carries a story.',
+    meta: {
+      servicesTop: 'Product Engineering · Digital Provenance · QR & NFC Experience · Web Application',
+      industry: 'Luxury Textiles / Digital Provenance',
+      services: 'Product Development, Web Application Engineering',
+      overview: 'Rug Passport gives each hand-knotted carpet a digital identity. A physical QR code or NFC tag opens its provenance profile, while owners can register a purchase, access a certificate and transfer ownership.',
+      technologies: ['Next.js 14', 'TypeScript', 'MongoDB Atlas', 'Hostinger'],
+    },
+    challenge: {
+      title: 'The Challenge',
+      desc: 'A carpet’s craft and provenance need to stay connected to the physical piece as it is authenticated, registered and passed between owners.',
+      image: '/projects/rug-passport/gilded-meadow.png',
+    },
+    approach: {
+      title: 'A provenance journey built around the object',
+      desc: 'The experience links the physical tag to a public record, then supports the ownership actions around it. Sellers and administrators manage the catalogue and review claims.',
+      steps: [
+        { icon: 'search', title: 'Identify each carpet with a unique QR or NFC code' },
+        { icon: 'compass', title: 'Open its public origin, materials and artisan story' },
+        { icon: 'laptop', title: 'Register ownership and issue a printable certificate' },
+        { icon: 'sparkles', title: 'Transfer ownership through a reviewed claim flow' },
+      ],
+    },
+    productJourney: [
+      { label: '01 / Identify', title: 'A physical tag, a digital identity', desc: 'A unique Authentication Code is represented by a QR code and an NFC tag on the carpet.' },
+      { label: '02 / Discover', title: 'A public provenance profile', desc: 'The profile brings together the carpet’s origin, materials, knot details, artisans and story.' },
+      { label: '03 / Register', title: 'Ownership with a certificate', desc: 'Owners can register a purchase and receive a printable Certificate of Provenance.' },
+      { label: '04 / Transfer', title: 'A considered ownership handoff', desc: 'Ownership transfers are managed through claim review, with seller and administrator catalogue tools.' },
+    ],
+    websiteDesign: {
+      title: 'The digital provenance experience',
+      desc: 'A public-facing product experience for discovery and verification, supported by owner, seller and administration workflows.',
+      mockupImage: '/projects/rug-passport/gilded-meadow.png',
+      imageAlt: 'Rug Passport Gilded Meadow product detail UI with the carpet image, provenance information and verification actions',
+      mockupWidth: 1896,
+      mockupHeight: 868,
+      liveUrl: 'https://rugpassport.com',
+    },
+    outcome: {
+      title: 'A live provenance platform',
+      desc: 'Rug Passport brings carpet identity, public provenance, ownership registration and transfer into one production web platform.',
+    },
+  },
+  {
     slug: 'wovenwarp',
+    layoutType: 'luxury-brand',
     title: 'WovenWarp',
     category: ['Branding', 'Web & Digital'],
     tags: ['BRAND IDENTITY', 'WEBSITE'],
@@ -34,6 +88,29 @@ export const PROJECTS = [
         { icon: 'sparkles', title: 'Content Creation' },
       ],
     },
+    collectionsPreview: [
+      {
+        id: 'hand-knotted',
+        name: 'Hand-Knotted Heritage',
+        origin: 'Bhadohi Artisans • 180 Knots/sq.in',
+        material: 'New Zealand Wool & Mulberry Silk',
+        desc: 'Heirloom-grade weaves crafted over 14 weeks for luxury residential living rooms and boutique hospitality suites.',
+      },
+      {
+        id: 'modern-loom',
+        name: 'Modern Architectural',
+        origin: 'Contemporary Studio Series',
+        material: 'Organic Bamboo Silk & Cotton Warp',
+        desc: 'Tonal geometric reliefs designed to anchor minimalist architectural interiors with subtle tactile warmth.',
+      },
+      {
+        id: 'bespoke',
+        name: 'Bespoke Trade Program',
+        origin: 'Custom Sizing & Dye Matching',
+        material: 'Architect & Interior Designer Spec',
+        desc: 'Direct swatch sampling, custom dimension CAD proofs, and white-glove global fulfillment for design studios.',
+      },
+    ],
     beforeAfter: {
       title: 'Before vs After',
       number: '03',
@@ -73,7 +150,7 @@ export const PROJECTS = [
       guidelinesUrl: '#',
     },
     websiteDesign: {
-      title: 'Website Design',
+      title: 'Digital Showroom',
       number: '05',
       desc: 'A clean, elegant and product-focused website to showcase their carpets, collections and brand story.',
       mockupImage: '/projects/wovenwarp/mockup.png',
@@ -104,6 +181,7 @@ export const PROJECTS = [
   },
   {
     slug: 'medcafe',
+    layoutType: 'campus-app',
     title: 'MedCafé',
     category: ['Branding', 'Content Production', 'Marketing'],
     tags: ['BRANDING', 'DIGITAL', 'CONTENT'],
@@ -120,11 +198,36 @@ export const PROJECTS = [
       overview: 'MedCafé brings healthy, energized dining to hospital and medical campus staff. We built a welcoming, health-first identity and an intuitive ordering interface.',
     },
     challenge: {
-      title: 'The Challenge',
+      title: 'Shift-Hour Friction',
       number: '01',
       desc: 'Medical professionals and students needed quick, nutritious meals 24/7 without navigating slow queues or uninspiring cafeteria environments.',
       image: '/projects/covers/medcafe.jpg',
     },
+    orderingFlow: [
+      {
+        step: '01',
+        title: 'Scan & Select',
+        time: '15 sec',
+        desc: 'Doctors & students scan ward QR stands or open the campus web app between rounds.',
+      },
+      {
+        step: '02',
+        title: 'Macro-Tagged Menu',
+        time: '20 sec',
+        desc: 'Filter by protein, caffeine boost, or 5-minute express prep with one-tap add-ons.',
+      },
+      {
+        step: '03',
+        title: 'Zero-Queue Pickup',
+        time: '4 min',
+        desc: 'Live kitchen status pings when the order hits the labeled express shelf.',
+      },
+    ],
+    sampleMenu: [
+      { name: 'Matcha Protein Oat Bowl', macros: '28g Protein • 410 kcal', prep: '4 min', price: '₹240' },
+      { name: 'Double Shot Cold Brew', macros: 'Zero Sugar • 180mg Caffeine', prep: '2 min', price: '₹160' },
+      { name: 'Mediterranean Chickpea Wrap', macros: '22g Protein • High Fiber', prep: '5 min', price: '₹210' },
+    ],
     approach: {
       title: 'Our Approach',
       number: '02',
@@ -207,6 +310,7 @@ export const PROJECTS = [
   },
   {
     slug: 'healthcare-education',
+    layoutType: 'edtech-3d',
     title: 'Healthcare Education',
     category: ['Content Production', 'Web & Digital'],
     tags: ['VIDEO PRODUCTION', 'DIGITAL'],
@@ -228,6 +332,33 @@ export const PROJECTS = [
       desc: 'Medical learners struggled with outdated 2D textbook diagrams for complex surgical and anatomical procedures.',
       image: '/projects/covers/healthcare.jpg',
     },
+    productionPipeline: [
+      {
+        stage: '01',
+        title: 'Clinical Storyboarding',
+        detail: 'Collaborated with senior surgeons to verify anatomical precision & procedural accuracy.',
+      },
+      {
+        stage: '02',
+        title: '3D Anatomical Modeling',
+        detail: 'Built sub-millimeter tissue, vascular, and instrument rigs with realistic lighting.',
+      },
+      {
+        stage: '03',
+        title: '4K Motion Simulation',
+        detail: 'Rendered multi-angle camera flythroughs isolating critical surgical decision points.',
+      },
+      {
+        stage: '04',
+        title: 'CME LMS Integration',
+        detail: 'Embedded interactive checkpoints, clinical quizzes, and accredited certification.',
+      },
+    ],
+    curriculumModules: [
+      { code: 'MOD-01', title: 'Micro-Vascular Anastomosis 3D', duration: '18 min • 4K Interactive', completion: '96%' },
+      { code: 'MOD-02', title: 'Cardiac Valve Navigation Lab', duration: '24 min • 3D Simulation', completion: '94%' },
+      { code: 'MOD-03', title: 'Emergency Airway Protocol', duration: '14 min • Case Walkthrough', completion: '92%' },
+    ],
     approach: {
       title: 'Our Approach',
       number: '02',
@@ -241,7 +372,7 @@ export const PROJECTS = [
       ],
     },
     beforeAfter: {
-      title: 'Before vs After',
+      title: 'Pedagogical Shift',
       number: '03',
       before: {
         tag: 'Before',
@@ -310,6 +441,7 @@ export const PROJECTS = [
   },
   {
     slug: 'prakash-bhojnalay',
+    layoutType: 'heritage-dining',
     title: 'Prakash Bhojnalay',
     category: ['Branding', 'Marketing', 'Content Production'],
     tags: ['BRANDING', 'MARKETING'],
@@ -331,6 +463,16 @@ export const PROJECTS = [
       desc: 'A 40-year reputation had massive local love, but zero modern digital footprint, missing travelers and online delivery customers.',
       image: '/projects/covers/prakash.jpg',
     },
+    qrMenuItems: [
+      { category: 'Signature Thali', name: 'Maharaja Heritage Thali', badge: 'Bestseller', price: '₹320', note: 'Slow-cooked dal, paneer, 2 seasonal sabzis, phulkas & dessert' },
+      { category: 'Tandoor & Breads', name: 'Desi Ghee Baati Chokha', badge: 'Chef Special', price: '₹190', note: 'Authentic Purvanchal roasted wheat baati with spiced mashed brinjal' },
+      { category: 'Sweets', name: 'Saffron Malai Rabri', badge: 'House Favorite', price: '₹120', note: 'Reduced whole milk layered with roasted pistachios & kesar' },
+    ],
+    localGrowthHighlights: [
+      { metric: '#1', label: 'Google Maps Local Pack', sub: '"Best Pure Veg Dining in Mirzapur"' },
+      { metric: '+300%', label: 'Highway Traveler Visits', sub: 'Driven by Maps discovery & dish photos' },
+      { metric: '1.2M+', label: 'Organic Reel Views', sub: 'Kitchen craftsmanship & thali pours' },
+    ],
     approach: {
       title: 'Our Approach',
       number: '02',
@@ -413,6 +555,7 @@ export const PROJECTS = [
   },
   {
     slug: 'drs-doc',
+    layoutType: 'healthtech-saas',
     title: "Dr's Doc",
     category: ['Web & Digital', 'AI Solutions'],
     tags: ['BRANDING', 'WEBSITE'],
@@ -434,6 +577,28 @@ export const PROJECTS = [
       desc: 'Doctors spent hours navigating clunky electronic health record interfaces instead of focusing on direct clinical consultations.',
       image: '/projects/covers/drsdoc.jpg',
     },
+    productPillars: [
+      {
+        tag: 'Scheduling',
+        title: '2-Click Consult Booking',
+        desc: 'Automated timezone sync, specialty routing, and instant calendar confirmation for peer-to-peer second opinions.',
+      },
+      {
+        tag: 'AI Copilot',
+        title: 'Automated Clinical Scribe',
+        desc: 'Structured SOAP note generation from live consultation audio, cutting post-visit typing by 42 minutes daily.',
+      },
+      {
+        tag: 'Security',
+        title: 'Encrypted Case Vault',
+        desc: 'End-to-end HIPAA-ready DICOM imaging, lab PDFs, and role-scoped access logs inside one timeline.',
+      },
+      {
+        tag: 'Design System',
+        title: '80+ Calm UI Tokens',
+        desc: 'Low-glare clinical palette engineered to reduce eye fatigue during 10-hour hospital shifts.',
+      },
+    ],
     approach: {
       title: 'Our Approach',
       number: '02',
@@ -447,7 +612,7 @@ export const PROJECTS = [
       ],
     },
     beforeAfter: {
-      title: 'Before vs After',
+      title: 'Workflow Transformation',
       number: '03',
       before: {
         tag: 'Before',
@@ -516,6 +681,7 @@ export const PROJECTS = [
   },
   {
     slug: 'adgorithm-internal-brand',
+    layoutType: 'agency-ecosystem',
     title: 'Adgorithm — Internal Brand',
     category: ['Branding', 'Web & Digital', 'AI Solutions'],
     tags: ['BRAND IDENTITY', 'WEBSITE'],
@@ -537,6 +703,26 @@ export const PROJECTS = [
       desc: 'Create an unmistakable agency brand that balances futuristic AI computing with human creative craftsmanship.',
       image: '/projects/covers/adgorithm-brand.jpg',
     },
+    ecosystemPillars: [
+      {
+        label: 'Pillar 01',
+        title: 'Human Creative Direction',
+        accent: '#6366f1',
+        desc: 'Editorial brand systems, bespoke 3D motion, and high-emotion storytelling crafted by senior art directors.',
+      },
+      {
+        label: 'Pillar 02',
+        title: 'Autonomous AI Workflows',
+        accent: '#22d3ee',
+        desc: 'Custom agent pipelines automating research, content iteration, CRM routing, and 48-hour creative turnarounds.',
+      },
+      {
+        label: 'Pillar 03',
+        title: 'Full-Funnel Growth OS',
+        accent: '#a855f7',
+        desc: 'High-converting React web experiences paired with performance media and measurable revenue attribution.',
+      },
+    ],
     approach: {
       title: 'Our Approach',
       number: '02',
@@ -550,7 +736,7 @@ export const PROJECTS = [
       ],
     },
     beforeAfter: {
-      title: 'Before vs After',
+      title: 'Brand Evolution',
       number: '03',
       before: {
         tag: 'Before',
@@ -592,7 +778,7 @@ export const PROJECTS = [
       number: '05',
       desc: 'Cutting-edge digital presence powered by React, Framer Motion, Lenis smooth scrolling and dark/light adaptive aesthetics.',
       mockupImage: '/projects/covers/adgorithm-brand.jpg',
-      liveUrl: 'https://vorldxadgorithm.com',
+      liveUrl: 'https://vorldx.com',
     },
     creativeDeliverables: {
       title: 'Creative Deliverables',

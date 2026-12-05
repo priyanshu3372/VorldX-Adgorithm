@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h5>Company</h5>
             <Link to="/about">About Us</Link>
-            <Link to="/work">Work</Link>
+            <Link to="/portfolio">Portfolio</Link>
             <Link to="/pricing">Pricing</Link>
             <Link to="/careers">Careers</Link>
             <Link to="/blog">Blog</Link>
@@ -59,6 +59,38 @@ export default function Footer() {
             </form>
           </div>
         </div>
+        <section className="footer-faq" aria-labelledby="footer-faq-title">
+          <div className="footer-faq-heading">
+            <h2 id="footer-faq-title">Frequently asked questions</h2>
+            <p>Quick answers about planning a project with VorldX Adgorithm.</p>
+          </div>
+          <div className="footer-faq-list">
+            <details>
+              <summary>What services can you help with?</summary>
+              <p>We offer branding, content creation, growth marketing, market research, web and app design, and AI automation. The right mix depends on your goals.</p>
+            </details>
+            <details>
+              <summary>Can you work with our existing brand or website?</summary>
+              <p>Yes. We can improve an existing brand, website, or marketing setup, or help build something new.</p>
+            </details>
+            <details>
+              <summary>How much does a project cost?</summary>
+              <p>Pricing depends on the scope, deliverables, and timeline. See our <Link to="/pricing">pricing packages</Link>, or tell us what you need so we can discuss a suitable scope.</p>
+            </details>
+            <details>
+              <summary>How long does a project usually take?</summary>
+              <p>Timelines vary by project scope, feedback cycles, and dependencies. We can outline milestones after discussing your requirements.</p>
+            </details>
+            <details>
+              <summary>Can you automate our existing workflows?</summary>
+              <p>We can review your current tools and processes, then identify which steps are suitable for automation and what integrations are needed.</p>
+            </details>
+            <details>
+              <summary>How do we get started?</summary>
+              <p><Link to="/contact">Contact us</Link> with your goals and priorities. We’ll discuss the project scope and next steps.</p>
+            </details>
+          </div>
+        </section>
         <div className="footer-bottom" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flexWrap: 'wrap', gap: '16px' }}>
           <div> VorldX Adgorithm Lab is a Division of VorldX Industries Pvt.Ltd</div>
           <a href="https://vorldx.com" target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ padding: '8px 20px', borderRadius: '9999px', fontSize: '0.9rem', color: '#a0aec0', borderColor: '#4a5568' }}>

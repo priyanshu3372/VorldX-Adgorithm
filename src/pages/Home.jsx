@@ -272,7 +272,7 @@ export default function Home() {
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </Link>
-                <Link to="/services" className="btn btn-ghost magnetic">View Our Work</Link>
+                <Link to="/portfolio" className="btn btn-ghost magnetic">View Our Portfolio</Link>
               </motion.div>
               <motion.div className="hero-proof" variants={fadeUp}>
                 <div className="proof-avatars">

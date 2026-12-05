@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { name: 'Home',      path: '/',         accent: '#6366f1' },
   { name: 'About',     path: '/about',    accent: '#10b981' },
   { name: 'Services',  path: '/services', accent: '#a855f7' },
-  { name: 'Work',      path: '/work',     accent: '#3b82f6' },
+  { name: 'Portfolio', path: '/portfolio', accent: '#3b82f6' },
   { name: 'Pricing',   path: '/pricing',  accent: '#f59e0b' },
   { name: 'Blog',      path: '/blog',     accent: '#ec4899' },
   { name: 'Careers',   path: '/careers',  accent: '#06b6d4' },
@@ -107,7 +107,7 @@ export default function Navbar() {
           onMouseLeave={() => setHovered(null)}
         >
           {NAV_ITEMS.map((item) => {
-            const isActive  = pathname === item.path
+            const isActive  = pathname === item.path || (item.path !== '/' && pathname.startsWith(`${item.path}/`))
             const isHovered = hovered === item.path
             return (
               <motion.div
@@ -134,6 +134,7 @@ export default function Navbar() {
                 <Link
                   to={item.path}
                   className={isActive ? 'active' : ''}
+                  aria-current={isActive ? 'page' : undefined}
                   style={{ color: (isActive || isHovered) ? item.accent : undefined }}
                 >
                   <span className="nav-label">{item.name}</span>

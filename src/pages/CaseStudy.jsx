@@ -1,8 +1,29 @@
+import { useState, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import SEO from '../components/SEO'
-import { SITE_URL } from '../config/site'
 import { PROJECTS } from '../data/projects'
+import {
+  getProjectTheme,
+  resolveFontFamily,
+  BrandMark,
+} from '../components/CaseStudyVisuals'
+import {
+  ChallengeSection,
+  ApproachSection,
+  BeforeAfterSection,
+  BrandIdentitySection,
+  WebsiteShowcaseSection,
+  OutcomeSection,
+  ProductJourneySection,
+  TechnologyStackSection,
+  WovenWarpCollections,
+  MedCafeOrderingModule,
+  HealthcarePipelineModule,
+  PrakashGrowthAndMenu,
+  DrsDocProductPillars,
+  AdgorithmEcosystemModule,
+} from '../components/CaseStudySections'
 
 const pageVariants = {
   initial: { opacity: 0, y: 16 },
@@ -10,67 +31,181 @@ const pageVariants = {
   exit:    { opacity: 0, y: -10, transition: { duration: 0.2 } },
 }
 
-// Icon helper for approach steps
-function StepIcon({ name }) {
-  switch (name) {
-    case 'search':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-        </svg>
-      )
-    case 'compass':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-        </svg>
-      )
-    case 'palette':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2Z" />
-        </svg>
-      )
-    case 'laptop':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect width="18" height="12" x="3" y="4" rx="2" /><line x1="2" x2="22" y1="20" y2="20" />
-        </svg>
-      )
-    case 'sparkles':
-    default:
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-        </svg>
-      )
-  }
-}
-
 export default function CaseStudy() {
   const { slug } = useParams()
   const project = PROJECTS.find((p) => p.slug === slug)
+  const [copiedHex, setCopiedHex] = useState(null)
+  const [guidelinesOpen, setGuidelinesOpen] = useState(false)
+
+  useEffect(() => {
+    setGuidelinesOpen(false)
+    setCopiedHex(null)
+  }, [slug])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setGuidelinesOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   if (!project) {
-    return <Navigate to="/work" replace />
+    return <Navigate to="/portfolio" replace />
   }
 
-  // Next / Prev Projects
+  const theme = getProjectTheme(project.slug)
   const currentIndex = PROJECTS.findIndex((p) => p.slug === slug)
   const prevProject = PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length]
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length]
 
+  const copyHex = (hex) => {
+    navigator.clipboard?.writeText(hex).catch(() => {})
+    setCopiedHex(hex)
+    setTimeout(() => setCopiedHex((prev) => (prev === hex ? null : prev)), 1400)
+  }
+
+  const sharedProps = {
+    project,
+    theme,
+    copiedHex,
+    onCopyHex: copyHex,
+    onOpenGuidelines: () => setGuidelinesOpen(true),
+  }
+
+  const renderProjectBody = () => {
+    switch (project.layoutType) {
+      case 'rug-passport':
+        return (
+          <>
+            <ChallengeSection {...sharedProps} num="01" />
+            <ApproachSection {...sharedProps} num="02" />
+            <ProductJourneySection project={project} num="03" />
+            <WebsiteShowcaseSection {...sharedProps} num="04" />
+            <TechnologyStackSection project={project} num="05" />
+            <OutcomeSection {...sharedProps} num="06" />
+          </>
+        )
+
+      case 'luxury-brand':
+        // WovenWarp: Challenge -> Heritage Before/After -> Tactile Brand System -> Collection Tabs -> Digital Showroom -> Collateral & Outcome
+        return (
+          <>
+            <ChallengeSection {...sharedProps} num="01" />
+            <BeforeAfterSection
+              {...sharedProps}
+              num="02"
+              titleOverride="Heritage Transformation"
+              descOverride="Repositioning a traditional regional carpet house into a contemporary luxury textile label."
+            />
+            <BrandIdentitySection {...sharedProps} num="03" />
+            <WovenWarpCollections project={project} num="04" />
+            <WebsiteShowcaseSection {...sharedProps} num="05" />
+            <OutcomeSection {...sharedProps} num="07" />
+          </>
+        )
+
+      case 'campus-app':
+        // MedCafé: Impact summary -> Ordering & Menu -> Mobile App Showcase -> Canteen Before/After -> Wellness Identity
+        return (
+          <>
+            <OutcomeSection {...sharedProps} compact />
+            <MedCafeOrderingModule project={project} num="01" />
+            <WebsiteShowcaseSection {...sharedProps} num="02" />
+            <BeforeAfterSection
+              {...sharedProps}
+              num="03"
+              titleOverride="Canteen to Modern Café"
+              descOverride="Turning slow cafeteria queues into a branded, 4-minute mobile pickup ritual."
+            />
+            <BrandIdentitySection {...sharedProps} num="04" />
+          </>
+        )
+
+      case 'edtech-3d':
+        // Healthcare Education: Pedagogical Before/After -> Production Pipeline & Curriculum -> LMS Portal -> Clinical Identity -> Impact
+        return (
+          <>
+            <BeforeAfterSection
+              {...sharedProps}
+              num="01"
+              titleOverride="Pedagogical Shift"
+              descOverride="Replacing flat 2D diagrams with interactive 4K anatomical simulations."
+            />
+            <HealthcarePipelineModule project={project} num="02" />
+            <WebsiteShowcaseSection {...sharedProps} num="03" />
+            <BrandIdentitySection {...sharedProps} num="04" />
+            <OutcomeSection {...sharedProps} num="06" />
+          </>
+        )
+
+      case 'heritage-dining':
+        // Prakash Bhojnalay: Hyperlocal Discovery & QR Menu -> Heritage Before/After -> Saffron Brand Identity -> Digital Menu Showcase -> Culinary Shoots & Outcome
+        return (
+          <>
+            <PrakashGrowthAndMenu project={project} num="01" />
+            <BeforeAfterSection
+              {...sharedProps}
+              num="02"
+              titleOverride="Legacy to Local #1"
+              descOverride="Honoring four decades of Mirzapur hospitality while capturing modern traveler & map discovery."
+            />
+            <BrandIdentitySection {...sharedProps} num="03" />
+            <WebsiteShowcaseSection {...sharedProps} num="04" />
+            <OutcomeSection {...sharedProps} num="06" />
+          </>
+        )
+
+      case 'healthtech-saas':
+        // Dr's Doc: Clinical Bottleneck Challenge -> SaaS & AI Architecture Pillars -> Workflow Before/After -> Web App UI -> Clinical Trust System -> Screens & Outcome
+        return (
+          <>
+            <ChallengeSection {...sharedProps} num="01" />
+            <DrsDocProductPillars project={project} num="02" />
+            <BeforeAfterSection
+              {...sharedProps}
+              num="03"
+              titleOverride="Workflow Transformation"
+              descOverride="Consolidating fragmented EHR tabs and messaging tools into a calm, AI-assisted workspace."
+            />
+            <WebsiteShowcaseSection {...sharedProps} num="04" />
+            <BrandIdentitySection {...sharedProps} num="05" />
+            <OutcomeSection {...sharedProps} num="07" />
+          </>
+        )
+
+      case 'agency-ecosystem':
+      default:
+        // Adgorithm Internal Brand: 3 Converging Pillars -> Motion Web Showcase -> Spectrum Design System -> Concept to Ecosystem Before/After -> Impact
+        return (
+          <>
+            <AdgorithmEcosystemModule project={project} num="01" />
+            <WebsiteShowcaseSection {...sharedProps} num="02" />
+            <BrandIdentitySection {...sharedProps} num="03" />
+            <BeforeAfterSection
+              {...sharedProps}
+              num="04"
+              titleOverride="Concept to Ecosystem"
+              descOverride="Evolving early brand sketches into an interactive 3D creative-tech powerhouse."
+            />
+            <OutcomeSection {...sharedProps} num="06" />
+          </>
+        )
+    }
+  }
+
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${project.title} — Case Study | VorldX Adgorithm Lab`,
+    headline: `${project.title} — Case Study | Vorldx Adgorithm Lab`,
     description: project.shortDesc,
-    image: `${SITE_URL}${project.heroImage || project.cover}`,
-    url: `${SITE_URL}/work/${project.slug}`,
+    image: `https://vorldxadgorithm.com${project.heroImage || project.cover}`,
+    url: `https://vorldxadgorithm.com/portfolio/${project.slug}`,
     publisher: {
       '@type': 'Organization',
-      name: 'VorldX Adgorithm Lab',
+      name: 'Vorldx Adgorithm Lab',
     },
   }
 
@@ -81,18 +216,19 @@ export default function CaseStudy() {
       animate="animate"
       exit="exit"
       className="cs-page"
+      style={{ '--proj-accent': theme.accent, '--proj-accent-soft': theme.accentSoft }}
     >
       <SEO
-        title={`${project.title} — Case Study | VorldX Adgorithm Lab`}
+        title={`${project.title} — Case Study | Vorldx Adgorithm Lab`}
         description={project.shortDesc}
-        path={`/work/${project.slug}`}
+        path={`/portfolio/${project.slug}`}
         jsonLd={caseStudyJsonLd}
       />
 
       <div className="container">
         {/* Back to all projects */}
         <div className="cs-back-bar">
-          <Link to="/work" className="cs-back-btn">
+          <Link to="/portfolio" className="cs-back-btn">
             <span className="cs-back-icon-wrap">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12" />
@@ -103,14 +239,23 @@ export default function CaseStudy() {
           </Link>
         </div>
 
-        {/* Full-width Hero Image */}
+        {/* Editorial Hero Title + Full-width Showcase Image */}
         <section className="cs-hero">
+          <div className="cs-hero-header">
+            <div className="cs-hero-tags">
+              {project.tags.map((tag) => (
+                <span key={tag} className="cs-hero-tag-pill">{tag}</span>
+              ))}
+            </div>
+            <h1 className="cs-hero-title">{project.title}</h1>
+            <p className="cs-hero-tagline">{project.tagline}</p>
+          </div>
+
           <div className="cs-hero-media">
             <img
               src={project.heroImage || project.cover}
-              alt={`${project.title} — Case Study Hero`}
+              alt={project.visualAlt || project.title}
               className="cs-hero-img"
-              fetchpriority="high"
               width={1200}
               height={600}
             />
@@ -125,19 +270,19 @@ export default function CaseStudy() {
               <p className="cs-info-overview">{project.meta.overview}</p>
             </div>
             <div className="cs-meta-grid">
-              <div>
+              <div className="cs-meta-card">
                 <div className="cs-meta-item-label">Industry</div>
                 <div className="cs-meta-item-value">{project.meta.industry}</div>
               </div>
-              <div>
+              {project.meta.location && <div className="cs-meta-card">
                 <div className="cs-meta-item-label">Location</div>
                 <div className="cs-meta-item-value">{project.meta.location}</div>
-              </div>
-              <div>
+              </div>}
+              {project.meta.duration && <div className="cs-meta-card">
                 <div className="cs-meta-item-label">Project Duration</div>
                 <div className="cs-meta-item-value">{project.meta.duration}</div>
-              </div>
-              <div>
+              </div>}
+              <div className="cs-meta-card">
                 <div className="cs-meta-item-label">Services</div>
                 <div className="cs-meta-item-value">{project.meta.services}</div>
               </div>
@@ -145,290 +290,25 @@ export default function CaseStudy() {
           </div>
         </section>
 
-        {/* 01 The Challenge */}
-        {project.challenge && (
-          <section className="cs-section">
-            <div className="cs-challenge-grid">
-              <div>
-                <div className="cs-section-header">
-                  <div className="cs-section-title-wrap">
-                    <span className="cs-section-num">{project.challenge.number}</span>
-                    <h2 className="cs-section-title">{project.challenge.title}</h2>
-                  </div>
-                </div>
-                <p className="cs-challenge-text">{project.challenge.desc}</p>
-              </div>
-              <div className="cs-challenge-media">
-                <img
-                  src={project.challenge.image}
-                  alt={project.challenge.title}
-                  className="cs-challenge-img"
-                  loading="lazy"
-                  width={600}
-                  height={400}
-                />
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* 02 Our Approach */}
-        {project.approach && (
-          <section className="cs-section">
-            <div className="cs-section-header">
-              <div className="cs-section-title-wrap">
-                <span className="cs-section-num">{project.approach.number}</span>
-                <h2 className="cs-section-title">{project.approach.title}</h2>
-              </div>
-              <p className="cs-section-desc">{project.approach.desc}</p>
-            </div>
-            <div className="cs-approach-steps">
-              {project.approach.steps.map((step, idx) => (
-                <div key={idx} className="cs-approach-card">
-                  <div className="cs-approach-icon">
-                    <StepIcon name={step.icon} />
-                  </div>
-                  <div className="cs-approach-title">{step.title}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* 03 Before vs After */}
-        {project.beforeAfter && (
-          <section className="cs-section">
-            <div className="cs-section-header">
-              <div className="cs-section-title-wrap">
-                <span className="cs-section-num">{project.beforeAfter.number}</span>
-                <h2 className="cs-section-title">{project.beforeAfter.title}</h2>
-              </div>
-            </div>
-            <div className="cs-ba-grid">
-              <div className="cs-ba-card">
-                <span className="cs-ba-tag before">{project.beforeAfter.before.tag}</span>
-                <h3 className="cs-ba-name">{project.beforeAfter.before.name}</h3>
-                <p className="cs-ba-desc">{project.beforeAfter.before.desc}</p>
-              </div>
-              <div className="cs-ba-arrow">→</div>
-              <div className="cs-ba-card">
-                <span className="cs-ba-tag after">{project.beforeAfter.after.tag}</span>
-                <h3 className="cs-ba-name">{project.beforeAfter.after.name}</h3>
-                {project.beforeAfter.after.subtitle && (
-                  <div className="cs-ba-subtitle">{project.beforeAfter.after.subtitle}</div>
-                )}
-                <p className="cs-ba-desc">{project.beforeAfter.after.desc}</p>
-              </div>
-            </div>
-            <div className="cs-ba-images-grid">
-              <div className="cs-ba-img-panel">
-                <span className="cs-ba-corner-tag before">Before</span>
-                <img
-                  src={project.beforeAfter.before.image}
-                  alt={`${project.title} — ${project.beforeAfter.before.name} (Before)`}
-                  loading="lazy"
-                  width={500}
-                  height={360}
-                />
-              </div>
-              <div className="cs-ba-img-panel">
-                <span className="cs-ba-corner-tag after">After</span>
-                <img
-                  src={project.beforeAfter.after.image}
-                  alt={`${project.title} — ${project.beforeAfter.after.name} (After)`}
-                  loading="lazy"
-                  width={500}
-                  height={360}
-                />
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* 04 Brand Identity */}
-        {project.brandIdentity && (
-          <section className="cs-section">
-            <div className="cs-section-header">
-              <div>
-                <div className="cs-section-title-wrap">
-                  <span className="cs-section-num">{project.brandIdentity.number}</span>
-                  <h2 className="cs-section-title">{project.brandIdentity.title}</h2>
-                </div>
-                <p className="cs-section-desc">{project.brandIdentity.desc}</p>
-              </div>
-              {project.brandIdentity.guidelinesUrl && (
-                <a
-                  href={project.brandIdentity.guidelinesUrl}
-                  className="cs-header-btn"
-                  onClick={(e) => project.brandIdentity.guidelinesUrl === '#' && e.preventDefault()}
-                >
-                  View Brand Guidelines →
-                </a>
-              )}
-            </div>
-
-            <div className="cs-brand-grid">
-              <div className="cs-brand-logo-card">
-                {/* Stylized woven geometry logo */}
-                <svg width="64" height="64" viewBox="0 0 60 60" fill="none">
-                  <path d="M30 10 L45 25 L30 40 L15 25 Z" stroke="#c88a4c" strokeWidth="2.5" />
-                  <circle cx="30" cy="25" r="4" fill="#c88a4c" />
-                  <path d="M10 30 L25 45 L10 60 L-5 45 Z" stroke="#c88a4c" strokeWidth="2.5" />
-                  <path d="M50 30 L65 45 L50 60 L35 45 Z" stroke="#c88a4c" strokeWidth="2.5" />
-                  <path d="M30 50 L45 65 L30 80 L15 65 Z" stroke="#c88a4c" strokeWidth="2.5" />
-                </svg>
-                <div className="cs-brand-logo-title">{project.brandIdentity.logoDisplay.title}</div>
-                <div className="cs-brand-logo-tagline">{project.brandIdentity.logoDisplay.tagline}</div>
-              </div>
-
-              <div className="cs-brand-typo-card">
-                {project.brandIdentity.typography.map((font) => (
-                  <div key={font.name} className="cs-typo-row">
-                    <div>
-                      <div className="cs-meta-item-label">Typography</div>
-                      <div className="cs-typo-name">{font.name}</div>
-                    </div>
-                    <div
-                      className="cs-typo-sample"
-                      style={{ fontFamily: font.name.includes('Playfair') ? 'serif' : 'sans-serif' }}
-                    >
-                      {font.sample}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Color Palette */}
-            <div className="cs-meta-item-label" style={{ marginBottom: 12 }}>
-              Color Palette
-            </div>
-            <div className="cs-palette-row">
-              {project.brandIdentity.palette.map((p) => (
-                <div
-                  key={p.color}
-                  className="cs-palette-swatch"
-                  style={{ background: p.color }}
-                  title={`${p.name} (${p.color})`}
-                />
-              ))}
-            </div>
-
-            {/* Pattern Image */}
-            <div className="cs-pattern-box">
-              <img
-                src={project.brandIdentity.patternImage}
-                alt="Brand Pattern"
-                className="cs-pattern-img"
-                loading="lazy"
-                width={600}
-                height={400}
-              />
-            </div>
-          </section>
-        )}
-
-        {/* 05 Website Design */}
-        {project.websiteDesign && (
-          <section className="cs-section">
-            <div className="cs-section-header">
-              <div>
-                <div className="cs-section-title-wrap">
-                  <span className="cs-section-num">{project.websiteDesign.number}</span>
-                  <h2 className="cs-section-title">{project.websiteDesign.title}</h2>
-                </div>
-                <p className="cs-section-desc">{project.websiteDesign.desc}</p>
-              </div>
-            </div>
-
-            <div className="cs-mockup-frame">
-              <img
-                src={project.websiteDesign.mockupImage}
-                alt="Website Mockup"
-                className="cs-mockup-img"
-                loading="lazy"
-                width={1000}
-                height={600}
-              />
-            </div>
-          </section>
-        )}
-
-        {/* 06 Creative Deliverables */}
-        {project.creativeDeliverables && (
-          <section className="cs-section">
-            <div className="cs-section-header">
-              <div>
-                <div className="cs-section-title-wrap">
-                  <span className="cs-section-num">{project.creativeDeliverables.number}</span>
-                  <h2 className="cs-section-title">{project.creativeDeliverables.title}</h2>
-                </div>
-                <p className="cs-section-desc">{project.creativeDeliverables.desc}</p>
-              </div>
-            </div>
-
-            <div className="cs-deliverables-grid">
-              {project.creativeDeliverables.tiles.map((tile, i) => (
-                <div key={i} className="cs-deliverable-tile">
-                  <img
-                    src={tile.image}
-                    alt={tile.alt}
-                    className="cs-deliverable-img"
-                    loading="lazy"
-                    width={400}
-                    height={400}
-                  />
-                  {tile.type === 'video' && (
-                    <div className="cs-play-badge" aria-label="Play video">
-                      ▶
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* 07 The Outcome */}
-        {project.outcome && (
-          <section className="cs-section">
-            <div className="cs-section-header">
-              <div>
-                <div className="cs-section-title-wrap">
-                  <span className="cs-section-num">{project.outcome.number}</span>
-                  <h2 className="cs-section-title">{project.outcome.title}</h2>
-                </div>
-                <p className="cs-section-desc">{project.outcome.desc}</p>
-              </div>
-            </div>
-
-            <div className="cs-outcome-stats">
-              {project.outcome.stats.map((stat, i) => (
-                <div key={i} className="cs-stat-box">
-                  <div className="cs-stat-value">{stat.value}</div>
-                  <div className="cs-stat-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        {/* Project-Specific Inside Structure */}
+        {renderProjectBody()}
 
         {/* Next Project */}
         <section className="cs-next-section">
           <div className="cs-next-header">
             <h3 className="cs-next-label">Next Project</h3>
             <div className="cs-next-nav-btns">
-              <Link to={`/work/${prevProject.slug}`} className="cs-next-nav-btn" aria-label="Previous Project">
+              <Link to={`/portfolio/${prevProject.slug}`} className="cs-next-nav-btn" aria-label="Previous Project">
                 ←
               </Link>
-              <Link to={`/work/${nextProject.slug}`} className="cs-next-nav-btn" aria-label="Next Project">
+              <Link to={`/portfolio/${nextProject.slug}`} className="cs-next-nav-btn" aria-label="Next Project">
                 →
               </Link>
             </div>
           </div>
 
           <div className="cs-next-grid">
-            <Link to={`/work/${prevProject.slug}`} className="cs-next-card">
+            <Link to={`/portfolio/${prevProject.slug}`} className="cs-next-card">
               <div className="cs-next-card-media">
                 <img
                   src={prevProject.cover}
@@ -445,7 +325,7 @@ export default function CaseStudy() {
               </div>
             </Link>
 
-            <Link to={`/work/${nextProject.slug}`} className="cs-next-card">
+            <Link to={`/portfolio/${nextProject.slug}`} className="cs-next-card">
               <div className="cs-next-card-media">
                 <img
                   src={nextProject.cover}
@@ -478,6 +358,83 @@ export default function CaseStudy() {
           </Link>
         </div>
       </div>
+
+      {/* Brand Guidelines Quick-View Modal */}
+      <AnimatePresence>
+        {guidelinesOpen && project.brandIdentity && (
+          <motion.div
+            className="cs-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setGuidelinesOpen(false)}
+          >
+            <motion.div
+              className="cs-modal-card"
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="cs-modal-head">
+                <div>
+                  <span className="cs-modal-eyebrow">Brand Guidelines</span>
+                  <h3>{project.brandIdentity.logoDisplay.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="cs-modal-close"
+                  onClick={() => setGuidelinesOpen(false)}
+                  aria-label="Close guidelines"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="cs-modal-body">
+                <div className="cs-guide-lockup" style={{ background: theme.surfaceDarkBg }}>
+                  <BrandMark slug={project.slug} color={theme.accent} size={48} />
+                  <div className="cs-guide-title" style={{ fontFamily: theme.displayFont, color: theme.titleDarkColor }}>
+                    {project.brandIdentity.logoDisplay.title}
+                  </div>
+                  <div className="cs-guide-sub" style={{ color: theme.taglineDarkColor }}>
+                    {project.brandIdentity.logoDisplay.tagline}
+                  </div>
+                </div>
+
+                <div className="cs-guide-section">
+                  <h4>Color System</h4>
+                  <div className="cs-guide-colors">
+                    {project.brandIdentity.palette.map((c) => (
+                      <div key={c.color} className="cs-guide-color-item">
+                        <span className="cs-guide-dot" style={{ background: c.color }} />
+                        <div>
+                          <strong>{c.name}</strong>
+                          <span>{c.color.toUpperCase()}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="cs-guide-section">
+                  <h4>Typography Pairing</h4>
+                  <div className="cs-guide-fonts">
+                    {project.brandIdentity.typography.map((f, i) => (
+                      <div key={f.name} className="cs-guide-font-box">
+                        <small>{i === 0 ? 'Display' : 'Body'}</small>
+                        <div style={{ fontFamily: resolveFontFamily(f.name) }}>{f.name}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </motion.div>
   )
 }
