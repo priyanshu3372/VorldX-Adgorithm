@@ -49,6 +49,9 @@ a:hover .vx-arrow { transform: translate(3px, -2px); }
 .vx-featured-visual img, .vx-row-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.75,.25,1); }
 .vx-featured-project--rug-passport .vx-featured-visual { background: #041329; }
 .vx-featured-project--rug-passport .vx-featured-visual img { object-fit: contain; }
+.vx-featured-project--shivshakti-healings .vx-featured-visual { background: #0b1f17; }
+.vx-featured-project--shivshakti-healings .vx-featured-visual img { object-fit: cover; }
+.vx-featured-project--lm-carpets .vx-featured-visual { aspect-ratio: 1790 / 740; background: #f5efe6; }
 .vx-featured-visual:hover img, .vx-row-image:hover img { transform: scale(1.035); }
 .vx-featured-copy { max-width: 440px; }
 .vx-project-type { margin: 0 0 22px; color: var(--vx-accent); font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }

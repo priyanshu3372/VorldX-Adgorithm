@@ -170,7 +170,7 @@ export function BrandIdentitySection({ project, theme, num = '04', copiedHex, on
 
       <div className="cs-brand-grid">
         <div
-          className="cs-brand-logo-card"
+          className={`cs-brand-logo-card${theme.isDarkLockup ? ' is-dark-specimen' : ''}`}
           style={{
             '--brand-bg-light': theme.surfaceBg,
             '--brand-bg-dark': theme.surfaceDarkBg,
@@ -182,23 +182,33 @@ export function BrandIdentitySection({ project, theme, num = '04', copiedHex, on
             '--brand-tagline-dark': theme.taglineDarkColor,
           }}
         >
-          <BrandMark slug={project.slug} color={theme.accent} size={60} />
-          <div className="cs-brand-logo-title" style={{ fontFamily: theme.displayFont }}>
-            {project.brandIdentity.logoDisplay.title}
+          <div className="cs-brand-specimen-bar">
+            <span>Primary Lockup</span>
+            <span>{project.meta?.industry?.split('/')[0]?.trim() || 'Brand System'}</span>
           </div>
-          <div className="cs-brand-logo-tagline">{project.brandIdentity.logoDisplay.tagline}</div>
+          <div className="cs-brand-specimen-body">
+            <div className="cs-brand-mark-aura" style={{ background: theme.accentSoft }}>
+              <BrandMark slug={project.slug} color={theme.accent} size={52} />
+            </div>
+            <div className="cs-brand-logo-title" style={{ fontFamily: theme.displayFont }}>
+              {project.brandIdentity.logoDisplay.title}
+            </div>
+            <div className="cs-brand-logo-tagline">{project.brandIdentity.logoDisplay.tagline}</div>
+          </div>
         </div>
 
         <div className="cs-brand-typo-card">
           {project.brandIdentity.typography.map((font, idx) => (
             <div key={font.name} className="cs-typo-row">
-              <div>
+              <div className="cs-typo-meta">
                 <div className="cs-meta-item-label">
                   {idx === 0 ? 'Primary Display' : 'Secondary Body'}
                 </div>
-                <div className="cs-typo-name">{font.name}</div>
+                <div className="cs-typo-name" style={{ fontFamily: resolveFontFamily(font.name) }}>
+                  {font.name}
+                </div>
                 <div className="cs-typo-alphabet" style={{ fontFamily: resolveFontFamily(font.name) }}>
-                  Aa Bb Cc Dd • 0123456789
+                  Aa Bb Cc Dd Ee • 0123456789
                 </div>
               </div>
               <div className="cs-typo-sample" style={{ fontFamily: resolveFontFamily(font.name) }}>
@@ -209,11 +219,12 @@ export function BrandIdentitySection({ project, theme, num = '04', copiedHex, on
         </div>
       </div>
 
-      <div className="cs-meta-item-label" style={{ marginBottom: 14 }}>
-        Color Palette <span className="cs-palette-hint">(click any swatch to copy hex)</span>
+      <div className="cs-palette-header">
+        <span className="cs-meta-item-label">Color System</span>
+        <span className="cs-palette-hint">Click any token to copy</span>
       </div>
       <div className="cs-palette-row">
-        {project.brandIdentity.palette.map((p) => (
+        {project.brandIdentity.palette.map((p, idx) => (
           <button
             type="button"
             key={p.color}
@@ -221,11 +232,13 @@ export function BrandIdentitySection({ project, theme, num = '04', copiedHex, on
             onClick={() => onCopyHex(p.color)}
             title={`Copy ${p.color}`}
           >
-            <div className="cs-palette-swatch" style={{ background: p.color }} />
+            <div className="cs-palette-swatch" style={{ background: p.color }}>
+              <span className="cs-palette-index">0{idx + 1}</span>
+            </div>
             <div className="cs-palette-meta">
               <span className="cs-palette-name">{p.name}</span>
               <span className="cs-palette-hex">
-                {copiedHex === p.color ? 'Copied!' : p.color.toUpperCase()}
+                {copiedHex === p.color ? 'Copied ✓' : p.color.toUpperCase()}
               </span>
             </div>
           </button>
@@ -262,7 +275,12 @@ export function WebsiteShowcaseSection({ project, num = '05', extraBelow = null 
           </div>
           <div className="cs-browser-status">Responsive Web</div>
         </div>
-        <div className="cs-mockup-frame">
+        <div
+          className="cs-mockup-frame"
+          style={project.websiteDesign.mockupAspectRatio
+            ? { aspectRatio: project.websiteDesign.mockupAspectRatio }
+            : undefined}
+        >
           <img
             src={project.websiteDesign.mockupImage}
             alt={project.websiteDesign.imageAlt || `${project.title} website project preview`}
@@ -283,6 +301,27 @@ export function WebsiteShowcaseSection({ project, num = '05', extraBelow = null 
   )
 }
 
+export function ProjectGallerySection({ project, num = '07' }) {
+  if (!project.gallery?.length) return null
+  return (
+    <section className="cs-section">
+      <SectionHeading
+        num={num}
+        title="Inside the LM Carpets experience"
+        desc="Explore the collections, craft process, and heritage sections from the project."
+      />
+      <div className="cs-project-gallery">
+        {project.gallery.map((image) => (
+          <figure className="cs-project-gallery-item" key={image.image}>
+            <img src={image.image} alt={image.alt} loading="lazy" />
+            <figcaption>{image.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function OutcomeSection({ project, num = '07', compact = false }) {
   if (!project.outcome) return null
   return (
@@ -298,8 +337,8 @@ export function ProductJourneySection({ project, num = '03' }) {
     <section className="cs-section">
       <SectionHeading
         num={num}
-        title="From woven object to living record"
-        desc="A clear path connects each carpet to its provenance and the people responsible for its care and ownership."
+        title={project.productJourneyMeta?.title || 'From woven object to living record'}
+        desc={project.productJourneyMeta?.desc || 'A clear path connects each carpet to its provenance and the people responsible for its care and ownership.'}
       />
       <ol className="cs-product-journey">
         {project.productJourney.map((step) => (
@@ -321,8 +360,8 @@ export function TechnologyStackSection({ project, num = '05' }) {
     <section className="cs-section">
       <SectionHeading
         num={num}
-        title="Technology behind the registry"
-        desc="The verified production stack used to build and run the platform."
+        title={project.techStackMeta?.title || 'Technology behind the registry'}
+        desc={project.techStackMeta?.desc || 'The verified production stack used to build and run the platform.'}
       />
       <ul className="cs-tech-stack" aria-label="Technology stack">
         {technologies.map((technology) => <li key={technology}>{technology}</li>)}

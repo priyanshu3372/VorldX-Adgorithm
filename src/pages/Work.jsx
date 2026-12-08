@@ -18,6 +18,8 @@ const CATEGORIES = [
 // They do not assert technologies, performance metrics, or client outcomes.
 const PROJECT_GROUPS = {
   'rug-passport': ['Software Engineering', 'Digital Transformation', 'Product Development'],
+  'shivshakti-healings': ['Web Development', 'Software Engineering', 'Digital Transformation', 'Product Development'],
+  'lm-carpets': ['Web Development', 'Digital Transformation', 'Product Development'],
   wovenwarp: ['Web Development', 'Digital Transformation'],
   'drs-doc': ['AI & Automation', 'Web Development', 'Software Engineering', 'Product Development'],
   'healthcare-education': ['Web Development', 'Product Development'],
@@ -26,7 +28,7 @@ const PROJECT_GROUPS = {
   'adgorithm-internal-brand': ['AI & Automation', 'Web Development', 'Digital Transformation'],
 }
 
-const FEATURED_SLUGS = ['rug-passport', 'wovenwarp', 'drs-doc']
+const FEATURED_SLUGS = ['rug-passport', 'wovenwarp', 'lm-carpets', 'drs-doc', 'shivshakti-healings']
 const featuredProjects = FEATURED_SLUGS.map((slug) => PROJECTS.find((project) => project.slug === slug)).filter(Boolean)
 const exploreProjects = PROJECTS.filter((project) => !FEATURED_SLUGS.includes(project.slug))
 

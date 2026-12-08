@@ -21,6 +21,23 @@ export function getProjectTheme(slug) {
         beforePoints: [],
         afterPoints: [],
       }
+    case 'shivshakti-healings':
+      return {
+        accent: '#d4af37',
+        accentSoft: 'rgba(212, 175, 55, 0.14)',
+        surfaceBg: 'linear-gradient(155deg, #0b1f17 0%, #102b20 55%, #091812 100%)',
+        surfaceDarkBg: 'linear-gradient(155deg, #081711 0%, #112d22 100%)',
+        borderLight: '#1f4736',
+        borderDark: '#265340',
+        titleColor: '#f5f0e6',
+        titleDarkColor: '#f5f0e6',
+        taglineColor: '#d4af37',
+        taglineDarkColor: '#e7c86b',
+        displayFont: "'Cormorant Garamond', Georgia, serif",
+        isDarkLockup: true,
+        beforePoints: [],
+        afterPoints: [],
+      }
     case 'wovenwarp':
       return {
         accent: '#c88a4c',
@@ -173,10 +190,12 @@ export function getProjectTheme(slug) {
  * Resolves font family CSS string from typography name in projects.js.
  */
 export function resolveFontFamily(name) {
+  if (name.includes('Cormorant')) return "'Cormorant Garamond', Georgia, serif"
   if (name.includes('Playfair')) return "'Playfair Display', Georgia, serif"
   if (name.includes('Rozha')) return "'Rozha One', Georgia, serif"
   if (name.includes('Outfit')) return "'Outfit', 'Inter', sans-serif"
   if (name.includes('Jakarta')) return "'Plus Jakarta Sans', 'Inter', sans-serif"
+  if (name.includes('Manrope')) return "'Manrope', 'Inter', system-ui, sans-serif"
   return "'Inter', system-ui, sans-serif"
 }
 
@@ -193,6 +212,15 @@ export function BrandMark({ slug, color = '#6366f1', size = 56 }) {
           <path d="M18 20h-5m5 8h-5m5 8h-5m5 8h-5m38-24h5m-5 8h5m-5 8h5m-5 8h5" stroke={color} strokeWidth="2" strokeLinecap="square" />
           <path d="m32 24 7 8-7 8-7-8 7-8Z" stroke={color} strokeWidth="1.8" />
           <circle cx="32" cy="32" r="2" fill={color} />
+        </svg>
+      )
+    case 'shivshakti-healings':
+      return (
+        <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" stroke={color} strokeWidth="2" />
+          <circle cx="32" cy="32" r="18" stroke={color} strokeWidth="1.2" opacity=".6" strokeDasharray="3 3" />
+          <path d="M35.5 21.5a11 11 0 1 0 9.5 16.4 9.2 9.2 0 1 1-9.5-16.4Z" stroke={color} strokeWidth="2.1" strokeLinejoin="round" />
+          <circle cx="39" cy="27" r="1.8" fill={color} />
         </svg>
       )
     case 'wovenwarp':
@@ -379,27 +407,9 @@ export function BrandPatternShowcase({ project }) {
   const theme = getProjectTheme(project.slug)
   const patternImg = project.brandIdentity?.patternImage || ''
   const isRaster = /\.(jpg|jpeg|png|webp)$/i.test(patternImg)
-
-  if (isRaster) {
-    return (
-      <div className="cs-pattern-box">
-        <img
-          src={patternImg}
-          alt={`${project.title} Brand Pattern`}
-          className="cs-pattern-img"
-          loading="lazy"
-          width={600}
-          height={400}
-        />
-        <div className="cs-pattern-caption">
-          <span>Brand Texture & Visual System</span>
-        </div>
-      </div>
-    )
-  }
-
-  // Elevated editorial brand system board replacing flat repeating SVGs
   const colors = project.brandIdentity?.palette || []
+  const showcaseSrc = isRaster ? patternImg : (project.heroImage || project.cover)
+
   return (
     <div
       className="cs-pattern-system"
@@ -409,10 +419,10 @@ export function BrandPatternShowcase({ project }) {
       <div className="cs-pattern-system-inner">
         <div className="cs-pattern-spec-left">
           <div className="cs-pattern-badge" style={{ color: theme.accent, borderColor: `${theme.accent}44`, background: theme.accentSoft }}>
-            Visual Language & Grid System
+            Visual Language & Motif
           </div>
           <h4 style={{ fontFamily: theme.displayFont }}>{project.brandIdentity.logoDisplay.title}</h4>
-          <p>{project.tagline}</p>
+          <p>{project.brandIdentity.patternDesc || project.tagline}</p>
           <div className="cs-pattern-mini-chips">
             {colors.slice(0, 4).map((c) => (
               <span key={c.color} className="cs-pattern-chip">
@@ -424,10 +434,10 @@ export function BrandPatternShowcase({ project }) {
         </div>
 
         <div className="cs-pattern-spec-right">
-          <div className="cs-pattern-photo-card">
-            <img src={project.heroImage || project.cover} alt={project.title} loading="lazy" />
+          <div className={`cs-pattern-photo-card${isRaster ? ' is-artwork' : ''}`}>
+            <img src={showcaseSrc} alt={`${project.title} visual motif`} loading="lazy" />
             <div className="cs-pattern-mark-seal" style={{ borderColor: `${theme.accent}55` }}>
-              <BrandMark slug={project.slug} color={theme.accent} size={34} />
+              <BrandMark slug={project.slug} color={theme.accent} size={30} />
             </div>
           </div>
         </div>

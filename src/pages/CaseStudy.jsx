@@ -14,6 +14,7 @@ import {
   BeforeAfterSection,
   BrandIdentitySection,
   WebsiteShowcaseSection,
+  ProjectGallerySection,
   OutcomeSection,
   ProductJourneySection,
   TechnologyStackSection,
@@ -86,6 +87,19 @@ export default function CaseStudy() {
             <WebsiteShowcaseSection {...sharedProps} num="04" />
             <TechnologyStackSection project={project} num="05" />
             <OutcomeSection {...sharedProps} num="06" />
+          </>
+        )
+
+      case 'digital-platform':
+        return (
+          <>
+            <ChallengeSection {...sharedProps} num="01" />
+            <ApproachSection {...sharedProps} num="02" />
+            <ProductJourneySection project={project} num="03" />
+            <WebsiteShowcaseSection {...sharedProps} num="04" />
+            <TechnologyStackSection project={project} num="05" />
+            <OutcomeSection {...sharedProps} num="06" />
+            <ProjectGallerySection project={project} num="07" />
           </>
         )
 
@@ -242,16 +256,11 @@ export default function CaseStudy() {
         {/* Editorial Hero Title + Full-width Showcase Image */}
         <section className="cs-hero">
           <div className="cs-hero-header">
-            <div className="cs-hero-tags">
-              {project.tags.map((tag) => (
-                <span key={tag} className="cs-hero-tag-pill">{tag}</span>
-              ))}
-            </div>
             <h1 className="cs-hero-title">{project.title}</h1>
             <p className="cs-hero-tagline">{project.tagline}</p>
           </div>
 
-          <div className="cs-hero-media">
+          <div className={`cs-hero-media${project.slug === 'lm-carpets' ? ' cs-hero-media--lm-carpets' : ''}`}>
             <img
               src={project.heroImage || project.cover}
               alt={project.visualAlt || project.title}

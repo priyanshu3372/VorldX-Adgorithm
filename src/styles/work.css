@@ -464,6 +464,11 @@
   background: #0f172a;
 }
 
+.cs-hero-media--lm-carpets {
+  aspect-ratio: 1790 / 740;
+  background: #f5efe6;
+}
+
 .cs-hero-img {
   width: 100%;
   height: 100%;
@@ -1179,22 +1184,23 @@
 /* 04 Brand Identity */
 .cs-brand-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 28px;
-  margin-bottom: 30px;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
 }
 
 .cs-brand-logo-card {
   background: var(--brand-bg-light, #fdfbf7);
   border: 1px solid var(--brand-border-light, #ebdcd0);
-  border-radius: 22px;
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 52px 32px;
+  justify-content: space-between;
+  padding: 22px 28px 38px;
   text-align: center;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 18px 40px rgba(10, 15, 28, 0.08);
+  position: relative;
+  overflow: hidden;
 }
 
 [data-theme="dark"] .cs-brand-logo-card {
@@ -1202,12 +1208,51 @@
   border-color: var(--brand-border-dark, #381f10);
 }
 
-.cs-brand-logo-title {
-  font-size: clamp(1.75rem, 3.3vw, 2.7rem);
+.cs-brand-specimen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-tagline-light, #a04825);
+  opacity: 0.82;
+}
+
+.cs-brand-logo-card.is-dark-specimen .cs-brand-specimen-bar,
+[data-theme="dark"] .cs-brand-specimen-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: var(--brand-tagline-dark, #dfb07c);
+}
+
+.cs-brand-specimen-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 12px 10px;
+}
+
+.cs-brand-mark-aura {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-brand-logo-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
   color: var(--brand-title-light, #543825);
-  margin-top: 18px;
+  margin-top: 20px;
   margin-bottom: 8px;
   line-height: 1.15;
 }
@@ -1217,12 +1262,11 @@
 }
 
 .cs-brand-logo-tagline {
-  font-family: sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 2.5px;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
   color: var(--brand-tagline-light, #a04825);
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 [data-theme="dark"] .cs-brand-logo-tagline {
@@ -1232,19 +1276,19 @@
 .cs-brand-typo-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 32px 28px;
+  border-radius: 18px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  gap: 22px;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .cs-typo-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
 }
 
 .cs-typo-row + .cs-typo-row {
@@ -1252,46 +1296,59 @@
   border-top: 1px solid var(--border);
 }
 
+.cs-typo-meta {
+  min-width: 0;
+}
+
 .cs-typo-name {
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-size: 1.32rem;
+  font-weight: 600;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+  line-height: 1.2;
 }
 
 .cs-typo-alphabet {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--text-soft);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.03em;
 }
 
 .cs-typo-sample {
-  font-size: 2.8rem;
-  font-weight: 600;
-  color: var(--text);
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--proj-accent, var(--text));
   line-height: 1;
   flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.cs-palette-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .cs-palette-hint {
+  font-size: 0.74rem;
   font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
+  color: var(--text-soft);
   opacity: 0.75;
-  margin-left: 6px;
 }
 
 .cs-palette-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 30px;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
 .cs-palette-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
@@ -1303,80 +1360,67 @@
   .cs-palette-card:hover {
     transform: translateY(-3px);
     border-color: var(--proj-accent, var(--blue));
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
   }
 }
 
 .cs-palette-swatch {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-bottom: 1px solid var(--border);
 }
 
+.cs-palette-index {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.42);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
 .cs-palette-meta {
-  padding: 12px 14px;
+  padding: 13px 15px;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .cs-palette-name {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .cs-palette-hex {
-  font-size: 0.76rem;
-  font-family: monospace;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--text-soft);
-  font-weight: 600;
-}
-
-.cs-pattern-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2.4 / 1;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.cs-pattern-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cs-pattern-caption {
-  position: absolute;
-  bottom: 14px;
-  left: 16px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(7, 10, 20, 0.72);
-  color: #ffffff;
-  backdrop-filter: blur(8px);
-  font-size: 0.76rem;
   font-weight: 600;
 }
 
 .cs-pattern-system {
   position: relative;
-  border-radius: 22px;
+  border-radius: 18px;
   border: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
-  padding: 32px;
+  padding: 28px;
 }
 
 .cs-pattern-grid-bg {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
 }
@@ -1392,10 +1436,10 @@
 
 .cs-pattern-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.12em;
   padding: 5px 12px;
   border-radius: 9999px;
   border: 1px solid;
@@ -1403,17 +1447,17 @@
 }
 
 .cs-pattern-spec-left h4 {
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight: 700;
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-weight: 600;
   color: var(--text);
   margin-bottom: 8px;
 }
 
 .cs-pattern-spec-left p {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: var(--text-soft);
   margin-bottom: 18px;
-  line-height: 1.5;
+  line-height: 1.58;
 }
 
 .cs-pattern-mini-chips {
@@ -1430,7 +1474,7 @@
   border-radius: 9999px;
   border: 1px solid var(--border);
   background: var(--bg-light);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -1439,16 +1483,21 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.14);
 }
 
 .cs-pattern-photo-card {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+}
+
+.cs-pattern-photo-card.is-artwork {
+  aspect-ratio: 4 / 3;
+  background: #0b1f17;
 }
 
 .cs-pattern-photo-card img {
@@ -1462,9 +1511,9 @@
   position: absolute;
   bottom: 12px;
   right: 12px;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
   background: rgba(7, 10, 20, 0.78);
   backdrop-filter: blur(10px);
   border: 1px solid;
@@ -1564,6 +1613,33 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.cs-project-gallery {
+  display: grid;
+  gap: 28px;
+}
+
+.cs-project-gallery-item {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.cs-project-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-project-gallery-item figcaption {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* 06 Creative Deliverables */
